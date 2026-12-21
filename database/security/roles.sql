@@ -7,7 +7,8 @@ CREATE ROLE IF NOT EXISTS 'reporting_role';
 CREATE ROLE IF NOT EXISTS 'audit_role';
 
 -- 2. Grant Privileges to 'app_runtime_role' (Web Application Backend)
--- Needs full CRUD on operational tables and EXECUTE on stored routines.
+-- Needs full CRUD on operational tables, SELECT on views, and EXECUTE on stored routines.
+GRANT SELECT, INSERT, UPDATE, DELETE ON `minilms_db`.`academic_risks` TO 'app_runtime_role';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `minilms_db`.`academic_terms` TO 'app_runtime_role';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `minilms_db`.`announcements` TO 'app_runtime_role';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `minilms_db`.`assignments` TO 'app_runtime_role';
@@ -37,6 +38,20 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON `minilms_db`.`students` TO 'app_runtime_
 GRANT SELECT, INSERT, UPDATE, DELETE ON `minilms_db`.`submissions` TO 'app_runtime_role';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `minilms_db`.`teachers` TO 'app_runtime_role';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `minilms_db`.`users` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_academic_risk_summary` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_audit_summary_masked` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_course_completion` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_course_enrollments` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_course_offering_summary` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_department_performance` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_faculty_workload` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_quiz_performance` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_student_academic_summary` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_student_courses` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_student_grades` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`v_student_public_directory` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`faculty` TO 'app_runtime_role';
+GRANT SELECT ON `minilms_db`.`faculty_allocations` TO 'app_runtime_role';
 GRANT EXECUTE ON `minilms_db`.* TO 'app_runtime_role';
 
 -- 3. Grant Privileges to 'reporting_role' (Data Analyst & Reporting Service)

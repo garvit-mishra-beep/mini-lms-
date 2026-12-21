@@ -25,28 +25,10 @@ ENV/
 secrets/
 credentials/
 
-# Private academic and development artifacts
-/_internal/
-/REPORT_HANDOFF/
-/MiniLMS_Final_Submission/
-/submission/
-/ai-log/
-
-# Previous stage documentation
-/docs/stage-*/
-/docs/stage[0-9]*/
-/docs/audit/
-/docs/final/
-/docs/requirements/
-/docs/data/
-/docs/design/
-/docs/diagrams/
-
-# Private automated tests and generated evidence
-/tests/
-conftest.py
-pytest.ini
+# Testing & coverage caches
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 .coverage.*
 htmlcov/
@@ -55,79 +37,52 @@ coverage.xml
 .nox/
 test-results/
 test-reports/
+pytest_full_output.txt
 
-# Benchmark output and local harnesses
-/benchmarks/
-/assets/
-
-# Operational scripts (retained locally)
-/scripts/
-
-# Local database engineering demos, extracts, and rollbacks
-database/__init__.py
-database/queries/__init__.py
-/database/backup/
-/database/backups/
-/database/dumps/
-/database/demonstrations/
-/database/monitoring/
-/database/rollback/
-/database/functions/
-/database/procedures/
-/database/triggers/
-/database/views/
-/database/indexes/
-/database/seed/
-/database/queries/execute_portfolio.py
-/database/security/privilege_validation.sql
-/database/migrations/apply_v011.py
-*.sql.gz
-*.dump
-*.bak
-
-# Local redundant execution runners & configs
-app.py
-run_production.py
-start_windows.bat
-CHANGELOG.md
-SECURITY.md
-.editorconfig
-.gitattributes
-
-# Uploaded files
-/uploads/
-/instance/
-/app/uploads/
-!/app/uploads/.gitkeep
-
-# Logs and temporary files
+# Runtime artifacts & uploads
 *.log
+*.pid
+*.tmp
+*.bak
 logs/
 tmp/
 temp/
-*.tmp
+instance/
+uploads/
+app/uploads/
+!app/uploads/.gitkeep
 
-# Submission archives
-*.zip
-*.rar
-*.7z
+# Database backups & raw dumps
+database/backup/*
+!database/backup/.gitkeep
+database/backups/
+database/dumps/
+*.sql.gz
+*.dump
 
-# IDE configuration
-.vscode/
+# IDE and OS metadata
 .idea/
-*.suo
-*.user
-
-# AI coding tools
-.antigravity/
-.cursor/
-.claude/
-.codex/
-
-# Operating system files
+.vscode/
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Jupyter
-.ipynb_checkpoints/
+# Local AI / agent tooling
+.antigravity/
+.gemini/
+.cursor/
+.agent/
+.agents/
+.claude/
+
+# Private academic & internal archives
+_internal/
+MINILMS_REPORT_EXTRACTION/
+MINILMS_REPORT_EXTRACTION.zip
+MiniLMS_Final_Submission/
+MiniLMS_Private_Archive/
+submission/
+artifacts/
+REPORT_HANDOFF/
+ai-log/
+MiniLMS_Demo.mp4

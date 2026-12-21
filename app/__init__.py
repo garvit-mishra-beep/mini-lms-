@@ -20,6 +20,8 @@ def load_user(user_id):
     return User.get_by_id(int(user_id))
 
 def create_app(config_class=Config):
+    if hasattr(config_class, 'validate_production_settings'):
+        config_class.validate_production_settings()
     app = Flask(__name__)
     app.config.from_object(config_class)
 

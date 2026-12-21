@@ -1,0 +1,67 @@
+%% MiniLMS Authoritative Physical ER Diagram (30 Base Tables, 202 Columns, 41 Declared FKs, 5 Logical Links)
+%% Note: 19 named CHECK constraints are enforced in database/schema/schema.sql (see Data Dictionary / Appendix B).
+erDiagram
+    %% Identity & Academic Structure
+    users ||--o| students : "fk_student_user"
+    users ||--o| teachers : "fk_teacher_user"
+    departments o|..o{ users : "logical_users_dept"
+    departments o|..o{ courses : "logical_courses_dept"
+
+    academic_terms ||--o{ course_offerings : "FK_offering_term"
+    courses ||--o{ course_offerings : "FK_offering_course"
+    courses ||--o{ course_instructors : "fk_ci_course"
+    teachers ||--o{ course_instructors : "fk_ci_teacher"
+    course_offerings o|..o{ course_instructors : "logical_ci_offering"
+
+    %% Curriculum & Prerequisites
+    courses ||--o{ modules : "fk_mod_course"
+    modules ||--o{ lessons : "fk_lesson_module"
+    lessons ||--o{ lesson_prerequisites : "lesson_prerequisites_ibfk_1"
+    lessons ||--o{ lesson_prerequisites : "lesson_prerequisites_ibfk_2"
+    lessons ||--o{ quizzes : "quizzes_ibfk_1"
+    quizzes ||--o{ quiz_questions : "fk_qq_quiz"
+    quiz_questions ||--o{ quiz_options : "fk_qo_question"
+
+    %% Enrollment, Progress & Completion
+    students ||--o{ enrollments : "enrollments_ibfk_1"
+    courses ||--o{ enrollments : "enrollments_ibfk_2"
+    course_offerings o|..o{ enrollments : "logical_enr_offering"
+    enrollments ||--o{ lesson_progress : "lesson_progress_ibfk_1"
+    lessons ||--o{ lesson_progress : "lesson_progress_ibfk_2"
+    enrollments ||--o| completions : "completions_ibfk_1"
+    completions ||--o| certificates : "certificates_ibfk_1"
+
+    %% Attendance & Coursework
+    course_offerings ||--o{ attendance_sessions : "FK_att_sess_offering"
+    teachers ||--o{ attendance_sessions : "FK_att_sess_teacher"
+    attendance_sessions ||--o{ attendance_records : "FK_att_rec_session"
+    enrollments ||--o{ attendance_records : "FK_att_rec_enrollment"
+    course_offerings ||--o{ assignments : "FK_assign_offering"
+    teachers ||--o{ assignments : "FK_assign_creator"
+    assignments ||--o{ submissions : "FK_sub_assignment"
+    enrollments ||--o{ submissions : "FK_sub_enrollment"
+
+    %% Quizzes, Grading & Risk Governance
+    quizzes ||--o{ attempts : "attempts_ibfk_1"
+    enrollments ||--o{ attempts : "attempts_ibfk_2"
+    attempts ||--o{ attempt_answers : "fk_aa_attempt"
+    quiz_questions ||--o{ attempt_answers : "fk_aa_question"
+    quiz_options ||--o{ attempt_answers : "fk_aa_option"
+    enrollments ||--o| grades : "grades_ibfk_1"
+    submissions o|..o{ grades : "logical_grades_submission"
+    grades ||--o{ grade_change_history : "grade_change_history_ibfk_1"
+    users ||--o{ grade_change_history : "grade_change_history_ibfk_2"
+
+    users ||--o{ announcements : "FK_ann_author"
+    course_offerings o|--o{ announcements : "FK_ann_offering"
+    students ||--o{ academic_risks : "FK_risk_student"
+    course_offerings ||--o{ academic_risks : "FK_risk_offering"
+    users o|--o{ academic_risks : "FK_risk_reviewer"
+    users o|--o{ audit_logs : "audit_logs_ibfk_1"
+
+    %% Standalone DevOps Ledger: schema_versions (no FKs)
+    schema_versions {
+        int version_no PK
+        varchar description
+        timestamp applied_at
+    }

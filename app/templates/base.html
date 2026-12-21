@@ -63,7 +63,7 @@
 
         <div class="nav-section-title">Academic Operations</div>
         {% if current_user.is_authenticated and (current_user.is_admin or current_user.is_coordinator) %}
-        <a href="{{ url_for('coordinator.index') }}" class="nav-item {% if active.startswith('coordinator') %}active{% endif %}">
+        <a href="{{ url_for('coordinator.index') }}" class="nav-item {% if (active or '').startswith('coordinator') %}active{% endif %}">
           <span class="nav-icon">🏛️</span>
           <span>Coordination</span>
         </a>

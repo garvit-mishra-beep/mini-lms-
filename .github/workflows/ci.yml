@@ -1,0 +1,70 @@
+name: CI — Lint & Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_test_password
+          MYSQL_DATABASE: minilms_db
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -pci_root_test_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: minilms_db
+      TEST_DB_NAME: minilms_test_db
+      DB_ADMIN_USER: root
+      DB_ADMIN_PASSWORD: ci_root_test_password
+      DB_USER: root
+      DB_PASSWORD: ci_root_test_password
+      FLASK_ENV: development
+      FLASK_SECRET_KEY: ci-only-ephemeral-secret-key-not-for-production
+      DEMO_MODE: "false"
+      DEMO_USER_PASSWORD: ci_demo_test_password
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest flake8
+
+      - name: Syntax & undefined-name check (flake8)
+        run: |
+          flake8 app scripts --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Initialize schema & run migrations
+        run: |
+          mysql -h 127.0.0.1 -u root -pci_root_test_password minilms_db < database/schema/schema.sql
+          python scripts/run_migrations.py || true
+
+      - name: Run automated test suite
+        run: |
+          pytest tests -v

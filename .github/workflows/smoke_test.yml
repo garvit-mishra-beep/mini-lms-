@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   smoke-test:
     name: Code Quality & Syntax Check
@@ -39,7 +42,7 @@ jobs:
       run: |
         python -c "
         import os
-        os.environ['SECRET_KEY'] = 'test-secret-key-12345'
+        os.environ['FLASK_SECRET_KEY'] = 'ci-smoke-test-ephemeral-key'
         from app import create_app
         from app.config import Config
         print('Application factory imported successfully.')

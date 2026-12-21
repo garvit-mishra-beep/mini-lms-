@@ -69,16 +69,17 @@ FLASK_ENV=development
 ```
 
 ### 3.3 Apply Database Schema & Migrations
-Execute the automated migration runner to apply baseline schema and incremental migrations (`v001` through `v012`):
+Execute the automated migration runner using privileged credentials (`DB_ADMIN_USER` / `DB_ADMIN_PASSWORD` in `.env`):
 
 ```bash
 python database/migrate.py
 ```
 
-### 3.4 Seed Demonstration Data & Password Hashes
-Seed demo user accounts across all 4 stakeholder roles:
+### 3.4 Provision Least-Privilege Roles & Seed Demo Passwords
+Provision the runtime (`minilms_app`), reporting (`minilms_reporter`), and audit (`minilms_audit`) MySQL accounts from `.env`, then seed development password hashes:
 
 ```bash
+python scripts/provision_db_roles.py
 python database/seed_passwords.py
 ```
 
@@ -119,9 +120,11 @@ The application will be available at **http://localhost:5000**.
 
 ## 6. Seed Accounts for Local Testing
 
-| Role | Username | Email | Default Demo Password | Access Rights |
-| :--- | :--- | :--- | :--- | :--- |
-| **Admin** | `admin` | `admin@minilms.edu` | `admin123` | Full system administration, audit logs, DevOps, user provisioning |
-| **Instructor** | `prof_sharma` | `rajesh.sharma@minilms.edu` | `prof123` | Course management, attendance recording, grading, rubric evaluations |
-| **Student** | `student_arun` | `arun.patel@minilms.edu` | `student123` | Enrolled courses, modular lessons, quiz attempts, grade visibility |
-| **Parent** | `parent_ramesh` | `ramesh.patel@example.com` | `parent123` | Student academic progress, attendance monitoring, fee alerts |
+All development seed accounts created by `database/seed_passwords.py` use the password configured in `DEMO_USER_PASSWORD` (default dev fallback: `<set-via-DEMO_USER_PASSWORD-in-.env>`). Actual seeded emails exist in `minilms_db.users` across the four application roles:
+
+| Role | Access Rights |
+| :--- | :--- |
+| **ADMIN** | Full system administration, security audit trail (`AR-01`), user & course management |
+| **COORDINATOR** | Offering scheduling, executive dashboard, management & trend reports (`MR-*`, `TR-*`) |
+| **TEACHER** | Attendance roll-call, coursework grading, operational & exception reports (`OR-*`, `ER-*`) |
+| **STUDENT** | Course enrollment, modular lessons, quizzes, coursework submission, personal grades |

@@ -100,13 +100,13 @@
         </button>
       </form>
 
-      <!-- 1-Click Viva Demonstration Selector -->
+      {% if demo_mode %}
+      <!-- 1-Click Demo Selector (Opt-in local demo mode only) -->
       <div class="demo-selector">
         <div style="display: flex; align-items: center; justify-content: space-between;">
           <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-subtle);">
-            ⚡ 1-Click Demo Logins (Viva Mode)
+            1-Click Demo Logins (Local Demo Mode)
           </span>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">PW: MiniLMS@2026</span>
         </div>
 
         <div class="demo-grid">
@@ -144,6 +144,7 @@
           </a>
         </div>
       </div>
+      {% endif %}
     </div>
   </div>
 

@@ -1,0 +1,894 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4200" height="3000" viewBox="0 0 4200 3000">
+
+<defs>
+  <style>
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 36px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; fill: #475569; }
+    .entity-box { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.5; rx: 4; }
+    .weak-outer { fill: #fef3c7; stroke: #b45309; stroke-width: 2.5; rx: 4; }
+    .weak-inner { fill: none; stroke: #b45309; stroke-width: 1.5; rx: 2; }
+    .entity-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+    .attr-oval { fill: #ffffff; stroke: #64748b; stroke-width: 1.3; }
+    .attr-pk { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.8; }
+    .attr-derived { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.5; stroke-dasharray: 5,3; }
+    .attr-txt { font-family: 'Consolas', monospace; font-size: 10.5px; fill: #1e293b; text-anchor: middle; dominant-baseline: middle; }
+    .attr-pk-txt { font-family: 'Consolas', monospace; font-size: 10.5px; font-weight: 700; text-decoration: underline; fill: #713f12; text-anchor: middle; dominant-baseline: middle; }
+    .attr-line { stroke: #94a3b8; stroke-width: 1; }
+    .rel-line { stroke: #334155; stroke-width: 1.4; fill: none; opacity: 0.72; }
+    .rel-log-line { stroke: #dc2626; stroke-width: 1.6; stroke-dasharray: 7,4; fill: none; opacity: 0.85; }
+    .rel-diamond { fill: #ffffff; stroke: #334155; stroke-width: 1.5; }
+    .rel-id-outer { fill: #fffbeb; stroke: #b45309; stroke-width: 1.5; }
+    .rel-id-inner { fill: none; stroke: #b45309; stroke-width: 1.1; }
+    .rel-log-diamond { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 4,2; }
+    .card-lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: middle; }
+    .box-hdr { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .box-txt { font-family: 'Consolas', monospace; font-size: 11px; fill: #1e293b; }
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+
+<text x="60" y="55" class="title">MiniLMS — Authoritative Chen Entity-Relationship (ER) Diagram (v013)</text>
+<text x="60" y="88" class="subtitle">Verified Live MySQL 8.0 Schema: 30 Base Entities | 202 Attributes | 41 Declared Foreign Keys | 5 Logical Relationships (Dashed) | 19 Named CHECK Constraints (Documented Below)</text>
+<path d="M 3760 2480 Q 2487.0776510025526 1717.9208089556435 1200 980" class="rel-line"/>
+<polygon points="2483.5388255012763,1708.9604044778216 2509.5388255012763,1723.9604044778216 2483.5388255012763,1738.9604044778216 2457.5388255012763,1723.9604044778216" class="rel-diamond"/>
+<text x="2483.5388255012763" y="1723.9604044778216" class="card-lbl">N:1</text>
+<path d="M 3760 2480 Q 2810.0994224944334 1470.304554405344 1840 480" class="rel-line"/>
+<polygon points="2805.0497112472167,1460.152277202672 2831.0497112472167,1475.152277202672 2805.0497112472167,1490.152277202672 2779.0497112472167,1475.152277202672" class="rel-diamond"/>
+<text x="2805.0497112472167" y="1475.152277202672" class="card-lbl">N:1</text>
+<path d="M 3760 2480 Q 3131.791799609261 1472.4532482500729 2480 480" class="rel-line"/>
+<polygon points="3125.8958998046305,1461.2266241250363 3151.8958998046305,1476.2266241250363 3125.8958998046305,1491.2266241250363 3099.8958998046305,1476.2266241250363" class="rel-diamond"/>
+<text x="3125.8958998046305" y="1476.2266241250363" class="card-lbl">N:1</text>
+<path d="M 3120 1480 Q 2488.6190165876124 968.9676587678562 1840 480" class="rel-line"/>
+<polygon points="2484.309508293806,959.4838293839281 2510.309508293806,974.4838293839281 2484.309508293806,989.4838293839281 2458.309508293806,974.4838293839281" class="rel-diamond"/>
+<text x="2484.309508293806" y="974.4838293839281" class="card-lbl">N:1</text>
+<path d="M 3120 1480 Q 2163.528161271704 1216.4518607166574 1200 980" class="rel-line"/>
+<polygon points="2161.764080635852,1208.2259303583287 2187.764080635852,1223.2259303583287 2161.764080635852,1238.2259303583287 2135.764080635852,1223.2259303583287" class="rel-diamond"/>
+<text x="2161.764080635852" y="1223.2259303583287" class="card-lbl">N:1</text>
+<path d="M 1840 1980 Q 2490.649613034867 1239.0876697897531 3120 480" class="rel-line"/>
+<polygon points="2485.3248065174334,1219.5438348948765 2511.3248065174334,1234.5438348948765 2485.3248065174334,1249.5438348948765 2459.3248065174334,1234.5438348948765" class="rel-diamond"/>
+<text x="2485.3248065174334" y="1234.5438348948765" class="card-lbl">N:1</text>
+<path d="M 1840 1980 Q 1531.7917996092613 1472.4532482500729 1200 980" class="rel-line"/>
+<polygon points="1525.8958998046305,1461.2266241250363 1551.8958998046305,1476.2266241250363 1525.8958998046305,1491.2266241250363 1499.8958998046305,1476.2266241250363" class="rel-diamond"/>
+<text x="1525.8958998046305" y="1476.2266241250363" class="card-lbl">N:1</text>
+<path d="M 3120 2480 Q 2800.0 2466.0 2480 2480" class="rel-line"/>
+<polygon points="2800.0,2458.0 2826.0,2473.0 2800.0,2488.0 2774.0,2473.0" class="rel-id-outer"/>
+<polygon points="2800.0,2462.0 2821.0,2473.0 2800.0,2484.0 2779.0,2473.0" class="rel-id-inner"/>
+<text x="2800.0" y="2473.0" class="card-lbl">N:1</text>
+<path d="M 3120 2480 Q 2480.0 2466.0 1840 2480" class="rel-line"/>
+<polygon points="2480.0,2458.0 2506.0,2473.0 2480.0,2488.0 2454.0,2473.0" class="rel-id-outer"/>
+<polygon points="2480.0,2462.0 2501.0,2473.0 2480.0,2484.0 2459.0,2473.0" class="rel-id-inner"/>
+<text x="2480.0" y="2473.0" class="card-lbl">N:1</text>
+<path d="M 3120 2480 Q 2160.0 2466.0 1200 2480" class="rel-line"/>
+<polygon points="2160.0,2458.0 2186.0,2473.0 2160.0,2488.0 2134.0,2473.0" class="rel-id-outer"/>
+<polygon points="2160.0,2462.0 2181.0,2473.0 2160.0,2484.0 2139.0,2473.0" class="rel-id-inner"/>
+<text x="2160.0" y="2473.0" class="card-lbl">N:1</text>
+<path d="M 2480 2480 Q 1520.0 2466.0 560 2480" class="rel-line"/>
+<polygon points="1520.0,2458.0 1546.0,2473.0 1520.0,2488.0 1494.0,2473.0" class="rel-diamond"/>
+<text x="1520.0" y="2473.0" class="card-lbl">N:1</text>
+<path d="M 2480 2480 Q 1526.4670818637176 1967.5832028216623 560 1480" class="rel-line"/>
+<polygon points="1523.233540931859,1958.7916014108312 1549.233540931859,1973.7916014108312 1523.233540931859,1988.7916014108312 1497.233540931859,1973.7916014108312" class="rel-diamond"/>
+<text x="1523.233540931859" y="1973.7916014108312" class="card-lbl">N:1</text>
+<path d="M 1200 1980 Q 888.6190165876125 1718.9676587678562 560 1480" class="rel-line"/>
+<polygon points="884.3095082938062,1709.483829383928 910.3095082938062,1724.483829383928 884.3095082938062,1739.483829383928 858.3095082938062,1724.483829383928" class="rel-id-outer"/>
+<polygon points="884.3095082938062,1713.483829383928 905.3095082938062,1724.483829383928 884.3095082938062,1735.483829383928 863.3095082938062,1724.483829383928" class="rel-id-inner"/>
+<text x="884.3095082938062" y="1724.483829383928" class="card-lbl">N:1</text>
+<path d="M 1200 1980 Q 880.0 1966.0 560 1980" class="rel-line"/>
+<polygon points="880.0,1958.0 906.0,1973.0 880.0,1988.0 854.0,1973.0" class="rel-id-outer"/>
+<polygon points="880.0,1962.0 901.0,1973.0 880.0,1984.0 859.0,1973.0" class="rel-id-inner"/>
+<text x="880.0" y="1973.0" class="card-lbl">N:1</text>
+<path d="M 560 1980 Q 891.7917996092611 1487.5467517499271 1200 980" class="rel-line"/>
+<polygon points="885.8958998046305,1468.7733758749637 911.8958998046305,1483.7733758749637 885.8958998046305,1498.7733758749637 859.8958998046305,1483.7733758749637" class="rel-diamond"/>
+<text x="885.8958998046305" y="1483.7733758749637" class="card-lbl">N:1</text>
+<path d="M 560 1980 Q 1847.0776510025528 1242.0791910443565 3120 480" class="rel-line"/>
+<polygon points="1843.5388255012763,1221.0395955221784 1869.5388255012763,1236.0395955221784 1843.5388255012763,1251.0395955221784 1817.5388255012763,1236.0395955221784" class="rel-diamond"/>
+<text x="1843.5388255012763" y="1236.0395955221784" class="card-lbl">N:1</text>
+<path d="M 3760 480 Q 2800.0 466.0 1840 480" class="rel-line"/>
+<polygon points="2800.0,458.0 2826.0,473.0 2800.0,488.0 2774.0,473.0" class="rel-diamond"/>
+<text x="2800.0" y="473.0" class="card-lbl">N:1</text>
+<path d="M 2480 1480 Q 2160.0 1466.0 1840 1480" class="rel-line"/>
+<polygon points="2160.0,1458.0 2186.0,1473.0 2160.0,1488.0 2134.0,1473.0" class="rel-diamond"/>
+<text x="2160.0" y="1473.0" class="card-lbl">N:1</text>
+<path d="M 1840 1480 Q 1200.0 1466.0 560 1480" class="rel-line"/>
+<polygon points="1200.0,1458.0 1226.0,1473.0 1200.0,1488.0 1174.0,1473.0" class="rel-id-outer"/>
+<polygon points="1200.0,1462.0 1221.0,1473.0 1200.0,1484.0 1179.0,1473.0" class="rel-id-inner"/>
+<text x="1200.0" y="1473.0" class="card-lbl">N:1</text>
+<path d="M 1840 980 Q 1200.0 966.0 560 980" class="rel-line"/>
+<polygon points="1200.0,958.0 1226.0,973.0 1200.0,988.0 1174.0,973.0" class="rel-id-outer"/>
+<polygon points="1200.0,962.0 1221.0,973.0 1200.0,984.0 1179.0,973.0" class="rel-id-inner"/>
+<text x="1200.0" y="973.0" class="card-lbl">N:1</text>
+<path d="M 1840 980 Q 2485.093907379967 743.0404028927147 3120 480" class="rel-line"/>
+<polygon points="2482.5469536899836,721.5202014463573 2508.5469536899836,736.5202014463573 2482.5469536899836,751.5202014463573 2456.5469536899836,736.5202014463573" class="rel-id-outer"/>
+<polygon points="2482.5469536899836,725.5202014463573 2503.5469536899836,736.5202014463573 2482.5469536899836,747.5202014463573 2461.5469536899836,736.5202014463573" class="rel-id-inner"/>
+<text x="2482.5469536899836" y="736.5202014463573" class="card-lbl">N:1</text>
+<path d="M 1200 980 Q 880.0 966.0 560 980" class="rel-line"/>
+<polygon points="880.0,958.0 906.0,973.0 880.0,988.0 854.0,973.0" class="rel-diamond"/>
+<text x="880.0" y="973.0" class="card-lbl">N:1</text>
+<path d="M 1200 980 Q 1214.0 730.0 1200 480" class="rel-line"/>
+<polygon points="1207.0,715.0 1233.0,730.0 1207.0,745.0 1181.0,730.0" class="rel-diamond"/>
+<text x="1207.0" y="730.0" class="card-lbl">N:1</text>
+<path d="M 560 1480 Q 1526.4670818637176 992.4167971783377 2480 480" class="rel-line"/>
+<polygon points="1523.233540931859,971.2083985891688 1549.233540931859,986.2083985891688 1523.233540931859,1001.2083985891688 1497.233540931859,986.2083985891688" class="rel-diamond"/>
+<text x="1523.233540931859" y="986.2083985891688" class="card-lbl">N:1</text>
+<path d="M 560 1480 Q 574.0 1230.0 560 980" class="rel-line"/>
+<polygon points="567.0,1215.0 593.0,1230.0 567.0,1245.0 541.0,1230.0" class="rel-diamond"/>
+<text x="567.0" y="1230.0" class="card-lbl">N:1</text>
+<path d="M 3760 1980 Q 3440.0 1966.0 3120 1980" class="rel-line"/>
+<polygon points="3440.0,1958.0 3466.0,1973.0 3440.0,1988.0 3414.0,1973.0" class="rel-diamond"/>
+<text x="3440.0" y="1973.0" class="card-lbl">N:1</text>
+<path d="M 3760 1980 Q 2808.6190165876124 1218.9676587678562 1840 480" class="rel-line"/>
+<polygon points="2804.309508293806,1209.483829383928 2830.309508293806,1224.483829383928 2804.309508293806,1239.483829383928 2778.309508293806,1224.483829383928" class="rel-diamond"/>
+<text x="2804.309508293806" y="1224.483829383928" class="card-lbl">N:1</text>
+<path d="M 3120 1980 Q 1842.6836671724752 1716.2596240769265 560 1480" class="rel-line"/>
+<polygon points="1841.3418335862375,1708.1298120384631 1867.3418335862375,1723.1298120384631 1841.3418335862375,1738.1298120384631 1815.3418335862375,1723.1298120384631" class="rel-diamond"/>
+<text x="1841.3418335862375" y="1723.1298120384631" class="card-lbl">N:1</text>
+<path d="M 3760 980 Q 3440.0 966.0 3120 980" class="rel-line"/>
+<polygon points="3440.0,958.0 3466.0,973.0 3440.0,988.0 3414.0,973.0" class="rel-id-outer"/>
+<polygon points="3440.0,962.0 3461.0,973.0 3440.0,984.0 3419.0,973.0" class="rel-id-inner"/>
+<text x="3440.0" y="973.0" class="card-lbl">N:1</text>
+<path d="M 3760 980 Q 3440.0 966.0 3120 980" class="rel-line"/>
+<polygon points="3440.0,958.0 3466.0,973.0 3440.0,988.0 3414.0,973.0" class="rel-id-outer"/>
+<polygon points="3440.0,962.0 3461.0,973.0 3440.0,984.0 3419.0,973.0" class="rel-id-inner"/>
+<text x="3440.0" y="973.0" class="card-lbl">N:1</text>
+<path d="M 1200 1480 Q 880.0 1466.0 560 1480" class="rel-line"/>
+<polygon points="880.0,1458.0 906.0,1473.0 880.0,1488.0 854.0,1473.0" class="rel-id-outer"/>
+<polygon points="880.0,1462.0 901.0,1473.0 880.0,1484.0 859.0,1473.0" class="rel-id-inner"/>
+<text x="880.0" y="1473.0" class="card-lbl">N:1</text>
+<path d="M 1200 1480 Q 2163.528161271704 1243.5481392833426 3120 980" class="rel-line"/>
+<polygon points="2161.764080635852,1221.7740696416713 2187.764080635852,1236.7740696416713 2161.764080635852,1251.7740696416713 2135.764080635852,1236.7740696416713" class="rel-id-outer"/>
+<polygon points="2161.764080635852,1225.7740696416713 2182.764080635852,1236.7740696416713 2161.764080635852,1247.7740696416713 2140.764080635852,1236.7740696416713" class="rel-id-inner"/>
+<text x="2161.764080635852" y="1236.7740696416713" class="card-lbl">N:1</text>
+<path d="M 3120 980 Q 2800.0 966.0 2480 980" class="rel-line"/>
+<polygon points="2800.0,958.0 2826.0,973.0 2800.0,988.0 2774.0,973.0" class="rel-diamond"/>
+<text x="2800.0" y="973.0" class="card-lbl">N:1</text>
+<path d="M 2480 980 Q 1520.0 966.0 560 980" class="rel-line"/>
+<polygon points="1520.0,958.0 1546.0,973.0 1520.0,988.0 1494.0,973.0" class="rel-diamond"/>
+<text x="1520.0" y="973.0" class="card-lbl">N:1</text>
+<path d="M 1840 2480 Q 1520.0 2466.0 1200 2480" class="rel-line"/>
+<polygon points="1520.0,2458.0 1546.0,2473.0 1520.0,2488.0 1494.0,2473.0" class="rel-diamond"/>
+<text x="1520.0" y="2473.0" class="card-lbl">N:1</text>
+<path d="M 1200 2480 Q 880.0 2466.0 560 2480" class="rel-line"/>
+<polygon points="880.0,2458.0 906.0,2473.0 880.0,2488.0 854.0,2473.0" class="rel-diamond"/>
+<text x="880.0" y="2473.0" class="card-lbl">N:1</text>
+<path d="M 560 2480 Q 1847.0776510025528 1742.0791910443565 3120 980" class="rel-line"/>
+<polygon points="1843.5388255012763,1721.0395955221784 1869.5388255012763,1736.0395955221784 1843.5388255012763,1751.0395955221784 1817.5388255012763,1736.0395955221784" class="rel-diamond"/>
+<text x="1843.5388255012763" y="1736.0395955221784" class="card-lbl">N:1</text>
+<path d="M 2480 480 Q 2160.0 466.0 1840 480" class="rel-line"/>
+<polygon points="2160.0,458.0 2186.0,473.0 2160.0,488.0 2134.0,473.0" class="rel-diamond"/>
+<text x="2160.0" y="473.0" class="card-lbl">N:1</text>
+<path d="M 2480 1980 Q 2160.0 1966.0 1840 1980" class="rel-line"/>
+<polygon points="2160.0,1958.0 2186.0,1973.0 2160.0,1988.0 2134.0,1973.0" class="rel-diamond"/>
+<text x="2160.0" y="1973.0" class="card-lbl">N:1</text>
+<path d="M 2480 1980 Q 1523.5281612717038 1716.4518607166574 560 1480" class="rel-line"/>
+<polygon points="1521.7640806358518,1708.2259303583287 1547.7640806358518,1723.2259303583287 1521.7640806358518,1738.2259303583287 1495.7640806358518,1723.2259303583287" class="rel-diamond"/>
+<text x="1521.7640806358518" y="1723.2259303583287" class="card-lbl">N:1</text>
+<path d="M 3120 480 Q 2480.0 466.0 1840 480" class="rel-line"/>
+<polygon points="2480.0,458.0 2506.0,473.0 2480.0,488.0 2454.0,473.0" class="rel-diamond"/>
+<text x="2480.0" y="473.0" class="card-lbl">N:1</text>
+<path d="M 1840 480 Q 1200.0 466.0 560 480" class="rel-log-line"/>
+<polygon points="1200.0,458.0 1226.0,473.0 1200.0,488.0 1174.0,473.0" class="rel-log-diamond"/>
+<text x="1200.0" y="473.0" class="card-lbl">Log</text>
+<path d="M 560 980 Q 574.0 730.0 560 480" class="rel-log-line"/>
+<polygon points="567.0,715.0 593.0,730.0 567.0,745.0 541.0,730.0" class="rel-log-diamond"/>
+<text x="567.0" y="730.0" class="card-lbl">Log</text>
+<path d="M 560 1480 Q 888.6190165876125 1241.0323412321438 1200 980" class="rel-log-line"/>
+<polygon points="884.3095082938062,1220.516170616072 910.3095082938062,1235.516170616072 884.3095082938062,1250.516170616072 858.3095082938062,1235.516170616072" class="rel-log-diamond"/>
+<text x="884.3095082938062" y="1235.516170616072" class="card-lbl">Log</text>
+<path d="M 1840 980 Q 1520.0 966.0 1200 980" class="rel-log-line"/>
+<polygon points="1520.0,958.0 1546.0,973.0 1520.0,988.0 1494.0,973.0" class="rel-log-diamond"/>
+<text x="1520.0" y="973.0" class="card-lbl">Log</text>
+<path d="M 3120 1980 Q 2800.0 1966.0 2480 1980" class="rel-log-line"/>
+<polygon points="2800.0,1958.0 2826.0,1973.0 2800.0,1988.0 2774.0,1973.0" class="rel-log-diamond"/>
+<text x="2800.0" y="1973.0" class="card-lbl">Log</text>
+<line x1="3760" y1="2480" x2="3760.0" y2="2300.0" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3848.5042082158525" y2="2312.154998707216" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3925.0554326934066" y2="2346.9783949002813" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3979.3150063819903" y2="2399.7670959602233" class="attr-line"/>
+<line x1="3760" y1="2480" x2="4003.9548731922832" y2="2463.3916952966056" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3995.647282577341" y2="2529.259338212975" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3955.5142206836586" y2="2588.474234548266" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3888.9758799049523" y2="2633.0390844313306" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3805.01863186506" y2="2656.9351579431022" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3714.98136813494" y2="2656.9351579431022" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3631.0241200950477" y2="2633.0390844313306" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3564.4857793163414" y2="2588.4742345482664" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3524.352717422659" y2="2529.259338212975" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3516.0451268077168" y2="2463.3916952966056" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3540.6849936180097" y2="2399.7670959602233" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3594.9445673065934" y2="2346.9783949002813" class="attr-line"/>
+<line x1="3760" y1="2480" x2="3671.4957917841475" y2="2312.154998707216" class="attr-line"/>
+<ellipse cx="3760.0" cy="2300.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="3760.0" y="2300.0" class="attr-pk-txt">risk_id</text>
+<ellipse cx="3848.5" cy="2312.2" rx="65.0" ry="15" class="attr-oval"/>
+<text x="3848.5" y="2312.2" class="attr-txt">student_id [FK]</text>
+<ellipse cx="3925.1" cy="2347.0" rx="68.4" ry="15" class="attr-oval"/>
+<text x="3925.1" y="2347.0" class="attr-txt">offering_id [FK]</text>
+<ellipse cx="3979.3" cy="2399.8" rx="61.6" ry="15" class="attr-oval"/>
+<text x="3979.3" y="2399.8" class="attr-txt">attendance_pct</text>
+<ellipse cx="4004.0" cy="2463.4" rx="61.6" ry="15" class="attr-oval"/>
+<text x="4004.0" y="2463.4" class="attr-txt">assessment_pct</text>
+<ellipse cx="3995.6" cy="2529.3" rx="58.2" ry="15" class="attr-oval"/>
+<text x="3995.6" y="2529.3" class="attr-txt">overdue_count</text>
+<ellipse cx="3955.5" cy="2588.5" rx="48.0" ry="15" class="attr-oval"/>
+<text x="3955.5" y="2588.5" class="attr-txt">risk_score</text>
+<ellipse cx="3889.0" cy="2633.0" rx="78.6" ry="15" class="attr-oval"/>
+<text x="3889.0" y="2633.0" class="attr-txt">risk_classification</text>
+<ellipse cx="3805.0" cy="2656.9" rx="68.4" ry="15" class="attr-oval"/>
+<text x="3805.0" y="2656.9" class="attr-txt">data_sufficiency</text>
+<ellipse cx="3715.0" cy="2656.9" rx="51.4" ry="15" class="attr-oval"/>
+<text x="3715.0" y="2656.9" class="attr-txt">explanation</text>
+<ellipse cx="3631.0" cy="2633.0" rx="58.2" ry="15" class="attr-oval"/>
+<text x="3631.0" y="2633.0" class="attr-txt">review_status</text>
+<ellipse cx="3564.5" cy="2588.5" rx="68.4" ry="15" class="attr-oval"/>
+<text x="3564.5" y="2588.5" class="attr-txt">reviewer_id [FK]</text>
+<ellipse cx="3524.4" cy="2529.3" rx="54.8" ry="15" class="attr-oval"/>
+<text x="3524.4" y="2529.3" class="attr-txt">review_notes</text>
+<ellipse cx="3516.0" cy="2463.4" rx="51.4" ry="15" class="attr-oval"/>
+<text x="3516.0" y="2463.4" class="attr-txt">reviewed_at</text>
+<ellipse cx="3540.7" cy="2399.8" rx="54.8" ry="15" class="attr-oval"/>
+<text x="3540.7" y="2399.8" class="attr-txt">rule_version</text>
+<ellipse cx="3594.9" cy="2347.0" rx="48.0" ry="15" class="attr-derived"/>
+<text x="3594.9" y="2347.0" class="attr-txt">created_at</text>
+<ellipse cx="3671.5" cy="2312.2" rx="48.0" ry="15" class="attr-derived"/>
+<text x="3671.5" y="2312.2" class="attr-txt">updated_at</text>
+<rect x="3677.5" y="2458.0" width="165" height="44" class="entity-box"/>
+<text x="3760" y="2480" class="entity-lbl">academic_risks</text>
+<line x1="1200" y1="480" x2="1200.0" y2="325.0" class="attr-line"/>
+<line x1="1200" y1="480" x2="1381.865334794732" y2="402.5" class="attr-line"/>
+<line x1="1200" y1="480" x2="1381.865334794732" y2="557.5" class="attr-line"/>
+<line x1="1200" y1="480" x2="1200.0" y2="635.0" class="attr-line"/>
+<line x1="1200" y1="480" x2="1018.1346652052679" y2="557.5" class="attr-line"/>
+<line x1="1200" y1="480" x2="1018.1346652052679" y2="402.5" class="attr-line"/>
+<ellipse cx="1200.0" cy="325.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="1200.0" y="325.0" class="attr-pk-txt">term_id</text>
+<ellipse cx="1381.9" cy="402.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1381.9" y="402.5" class="attr-txt">term_code</text>
+<ellipse cx="1381.9" cy="557.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1381.9" y="557.5" class="attr-txt">term_name</text>
+<ellipse cx="1200.0" cy="635.0" rx="48.0" ry="15" class="attr-oval"/>
+<text x="1200.0" y="635.0" class="attr-txt">start_date</text>
+<ellipse cx="1018.1" cy="557.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1018.1" y="557.5" class="attr-txt">end_date</text>
+<ellipse cx="1018.1" cy="402.5" rx="48.0" ry="15" class="attr-oval"/>
+<text x="1018.1" y="402.5" class="attr-txt">is_current</text>
+<rect x="1117.5" y="458.0" width="165" height="44" class="entity-box"/>
+<text x="1200" y="480" class="entity-lbl">academic_terms</text>
+<line x1="3120" y1="1480" x2="3120.0" y2="1325.0" class="attr-line"/>
+<line x1="3120" y1="1480" x2="3301.865334794732" y2="1402.5" class="attr-line"/>
+<line x1="3120" y1="1480" x2="3301.865334794732" y2="1557.5" class="attr-line"/>
+<line x1="3120" y1="1480" x2="3120.0" y2="1635.0" class="attr-line"/>
+<line x1="3120" y1="1480" x2="2938.134665205268" y2="1557.5" class="attr-line"/>
+<line x1="3120" y1="1480" x2="2938.134665205268" y2="1402.5" class="attr-line"/>
+<ellipse cx="3120.0" cy="1325.0" rx="65.0" ry="15" class="attr-pk"/>
+<text x="3120.0" y="1325.0" class="attr-pk-txt">announcement_id</text>
+<ellipse cx="3301.9" cy="1402.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3301.9" y="1402.5" class="attr-txt">title</text>
+<ellipse cx="3301.9" cy="1557.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3301.9" y="1557.5" class="attr-txt">content</text>
+<ellipse cx="3120.0" cy="1635.0" rx="68.4" ry="15" class="attr-oval"/>
+<text x="3120.0" y="1635.0" class="attr-txt">offering_id [FK]</text>
+<ellipse cx="2938.1" cy="1557.5" rx="61.6" ry="15" class="attr-oval"/>
+<text x="2938.1" y="1557.5" class="attr-txt">author_id [FK]</text>
+<ellipse cx="2938.1" cy="1402.5" rx="48.0" ry="15" class="attr-derived"/>
+<text x="2938.1" y="1402.5" class="attr-txt">created_at</text>
+<rect x="3037.5" y="1458.0" width="165" height="44" class="entity-box"/>
+<text x="3120" y="1480" class="entity-lbl">announcements</text>
+<line x1="1840" y1="1980" x2="1840.0" y2="1800.0" class="attr-line"/>
+<line x1="1840" y1="1980" x2="1997.482964373202" y2="1842.112000238584" class="attr-line"/>
+<line x1="1840" y1="1980" x2="2081.277899487991" y2="1948.7433280199525" class="attr-line"/>
+<line x1="1840" y1="1980" x2="2052.1762239271875" y2="2070.0" class="attr-line"/>
+<line x1="1840" y1="1980" x2="1923.7949351147888" y2="2149.1446717414633" class="attr-line"/>
+<line x1="1840" y1="1980" x2="1756.2050648852112" y2="2149.1446717414638" class="attr-line"/>
+<line x1="1840" y1="1980" x2="1627.8237760728125" y2="2070.0" class="attr-line"/>
+<line x1="1840" y1="1980" x2="1598.722100512009" y2="1948.7433280199525" class="attr-line"/>
+<line x1="1840" y1="1980" x2="1682.517035626798" y2="1842.112000238584" class="attr-line"/>
+<ellipse cx="1840.0" cy="1800.0" rx="58.2" ry="15" class="attr-pk"/>
+<text x="1840.0" y="1800.0" class="attr-pk-txt">assignment_id</text>
+<ellipse cx="1997.5" cy="1842.1" rx="68.4" ry="15" class="attr-oval"/>
+<text x="1997.5" y="1842.1" class="attr-txt">offering_id [FK]</text>
+<ellipse cx="2081.3" cy="1948.7" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2081.3" y="1948.7" class="attr-txt">title</text>
+<ellipse cx="2052.2" cy="2070.0" rx="51.4" ry="15" class="attr-oval"/>
+<text x="2052.2" y="2070.0" class="attr-txt">description</text>
+<ellipse cx="1923.8" cy="2149.1" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1923.8" y="2149.1" class="attr-txt">max_marks</text>
+<ellipse cx="1756.2" cy="2149.1" rx="58.2" ry="15" class="attr-oval"/>
+<text x="1756.2" y="2149.1" class="attr-txt">weightage_pct</text>
+<ellipse cx="1627.8" cy="2070.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1627.8" y="2070.0" class="attr-txt">due_date</text>
+<ellipse cx="1598.7" cy="1948.7" rx="65.0" ry="15" class="attr-oval"/>
+<text x="1598.7" y="1948.7" class="attr-txt">created_by [FK]</text>
+<ellipse cx="1682.5" cy="1842.1" rx="48.0" ry="15" class="attr-derived"/>
+<text x="1682.5" y="1842.1" class="attr-txt">created_at</text>
+<rect x="1757.5" y="1958.0" width="165" height="44" class="entity-box"/>
+<text x="1840" y="1980" class="entity-lbl">assignments</text>
+<line x1="3120" y1="2480" x2="3120.0" y2="2325.0" class="attr-line"/>
+<line x1="3120" y1="2480" x2="3284.1846113182864" y2="2383.3590807118962" class="attr-line"/>
+<line x1="3120" y1="2480" x2="3324.734861558183" y2="2514.4907447632286" class="attr-line"/>
+<line x1="3120" y1="2480" x2="3211.115585214687" y2="2619.650174524875" class="attr-line"/>
+<line x1="3120" y1="2480" x2="3028.884414785313" y2="2619.650174524875" class="attr-line"/>
+<line x1="3120" y1="2480" x2="2915.265138441817" y2="2514.4907447632286" class="attr-line"/>
+<line x1="3120" y1="2480" x2="2955.8153886817136" y2="2383.3590807118962" class="attr-line"/>
+<ellipse cx="3120.0" cy="2325.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="3120.0" y="2325.0" class="attr-pk-txt">answer_id</text>
+<ellipse cx="3284.2" cy="2383.4" rx="65.0" ry="15" class="attr-oval"/>
+<text x="3284.2" y="2383.4" class="attr-txt">attempt_id [FK]</text>
+<ellipse cx="3324.7" cy="2514.5" rx="68.4" ry="15" class="attr-oval"/>
+<text x="3324.7" y="2514.5" class="attr-txt">question_id [FK]</text>
+<ellipse cx="3211.1" cy="2619.7" rx="92.2" ry="15" class="attr-oval"/>
+<text x="3211.1" y="2619.7" class="attr-txt">selected_option_id [FK]</text>
+<ellipse cx="3028.9" cy="2619.7" rx="48.0" ry="15" class="attr-oval"/>
+<text x="3028.9" y="2619.7" class="attr-txt">is_correct</text>
+<ellipse cx="2915.3" cy="2514.5" rx="61.6" ry="15" class="attr-oval"/>
+<text x="2915.3" y="2514.5" class="attr-txt">points_awarded</text>
+<ellipse cx="2955.8" cy="2383.4" rx="51.4" ry="15" class="attr-derived"/>
+<text x="2955.8" y="2383.4" class="attr-txt">answered_at</text>
+<rect x="3034.75" y="2458.0" width="170.5" height="44" class="weak-outer"/>
+<rect x="3038.75" y="2462.0" width="162.5" height="36" class="weak-inner"/>
+<text x="3120" y="2480" class="entity-lbl">attempt_answers</text>
+<line x1="2480" y1="2480" x2="2480.0" y2="2325.0" class="attr-line"/>
+<line x1="2480" y1="2480" x2="2628.492424049175" y2="2370.3984489160853" class="attr-line"/>
+<line x1="2480" y1="2480" x2="2690.0" y2="2480.0" class="attr-line"/>
+<line x1="2480" y1="2480" x2="2628.492424049175" y2="2589.6015510839147" class="attr-line"/>
+<line x1="2480" y1="2480" x2="2480.0" y2="2635.0" class="attr-line"/>
+<line x1="2480" y1="2480" x2="2331.507575950825" y2="2589.6015510839147" class="attr-line"/>
+<line x1="2480" y1="2480" x2="2270.0" y2="2480.0" class="attr-line"/>
+<line x1="2480" y1="2480" x2="2331.507575950825" y2="2370.3984489160853" class="attr-line"/>
+<ellipse cx="2480.0" cy="2325.0" rx="48.0" ry="15" class="attr-pk"/>
+<text x="2480.0" y="2325.0" class="attr-pk-txt">attempt_id</text>
+<ellipse cx="2628.5" cy="2370.4" rx="54.8" ry="15" class="attr-oval"/>
+<text x="2628.5" y="2370.4" class="attr-txt">quiz_id [FK]</text>
+<ellipse cx="2690.0" cy="2480.0" rx="75.2" ry="15" class="attr-oval"/>
+<text x="2690.0" y="2480.0" class="attr-txt">enrollment_id [FK]</text>
+<ellipse cx="2628.5" cy="2589.6" rx="48.0" ry="15" class="attr-oval"/>
+<text x="2628.5" y="2589.6" class="attr-txt">attempt_no</text>
+<ellipse cx="2480.0" cy="2635.0" rx="48.0" ry="15" class="attr-derived"/>
+<text x="2480.0" y="2635.0" class="attr-txt">started_at</text>
+<ellipse cx="2331.5" cy="2589.6" rx="54.8" ry="15" class="attr-oval"/>
+<text x="2331.5" y="2589.6" class="attr-txt">submitted_at</text>
+<ellipse cx="2270.0" cy="2480.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2270.0" y="2480.0" class="attr-txt">score</text>
+<ellipse cx="2331.5" cy="2370.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2331.5" y="2370.4" class="attr-txt">status</text>
+<rect x="2397.5" y="2458.0" width="165" height="44" class="entity-box"/>
+<text x="2480" y="2480" class="entity-lbl">attempts</text>
+<line x1="1200" y1="1980" x2="1200.0" y2="1825.0" class="attr-line"/>
+<line x1="1200" y1="1980" x2="1399.7218684219822" y2="1932.1023658718832" class="attr-line"/>
+<line x1="1200" y1="1980" x2="1323.4349029814193" y2="2105.397634128117" class="attr-line"/>
+<line x1="1200" y1="1980" x2="1076.5650970185807" y2="2105.397634128117" class="attr-line"/>
+<line x1="1200" y1="1980" x2="1000.2781315780178" y2="1932.1023658718832" class="attr-line"/>
+<ellipse cx="1200.0" cy="1825.0" rx="48.0" ry="15" class="attr-pk"/>
+<text x="1200.0" y="1825.0" class="attr-pk-txt">session_id</text>
+<ellipse cx="1399.7" cy="1932.1" rx="58.2" ry="15" class="attr-pk"/>
+<text x="1399.7" y="1932.1" class="attr-pk-txt">enrollment_id</text>
+<ellipse cx="1323.4" cy="2105.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1323.4" y="2105.4" class="attr-txt">status</text>
+<ellipse cx="1076.6" cy="2105.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1076.6" y="2105.4" class="attr-txt">remarks</text>
+<ellipse cx="1000.3" cy="1932.1" rx="46.0" ry="15" class="attr-derived"/>
+<text x="1000.3" y="1932.1" class="attr-txt">marked_at</text>
+<rect x="1100.5" y="1958.0" width="199.0" height="44" class="weak-outer"/>
+<rect x="1104.5" y="1962.0" width="191.0" height="36" class="weak-inner"/>
+<text x="1200" y="1980" class="entity-lbl">attendance_records</text>
+<line x1="560" y1="1980" x2="560.0" y2="1825.0" class="attr-line"/>
+<line x1="560" y1="1980" x2="741.8653347947321" y2="1902.5" class="attr-line"/>
+<line x1="560" y1="1980" x2="741.8653347947321" y2="2057.5" class="attr-line"/>
+<line x1="560" y1="1980" x2="560.0" y2="2135.0" class="attr-line"/>
+<line x1="560" y1="1980" x2="378.1346652052679" y2="2057.5" class="attr-line"/>
+<line x1="560" y1="1980" x2="378.1346652052679" y2="1902.5" class="attr-line"/>
+<ellipse cx="560.0" cy="1825.0" rx="48.0" ry="15" class="attr-pk"/>
+<text x="560.0" y="1825.0" class="attr-pk-txt">session_id</text>
+<ellipse cx="741.9" cy="1902.5" rx="68.4" ry="15" class="attr-oval"/>
+<text x="741.9" y="1902.5" class="attr-txt">offering_id [FK]</text>
+<ellipse cx="741.9" cy="2057.5" rx="65.0" ry="15" class="attr-oval"/>
+<text x="741.9" y="2057.5" class="attr-txt">teacher_id [FK]</text>
+<ellipse cx="560.0" cy="2135.0" rx="54.8" ry="15" class="attr-oval"/>
+<text x="560.0" y="2135.0" class="attr-txt">session_date</text>
+<ellipse cx="378.1" cy="2057.5" rx="58.2" ry="15" class="attr-oval"/>
+<text x="378.1" y="2057.5" class="attr-txt">topic_covered</text>
+<ellipse cx="378.1" cy="1902.5" rx="48.0" ry="15" class="attr-derived"/>
+<text x="378.1" y="1902.5" class="attr-txt">created_at</text>
+<rect x="455.75" y="1958.0" width="208.5" height="44" class="entity-box"/>
+<text x="560" y="1980" class="entity-lbl">attendance_sessions</text>
+<line x1="3760" y1="480" x2="3760.0" y2="325.0" class="attr-line"/>
+<line x1="3760" y1="480" x2="3924.1846113182864" y2="383.3590807118963" class="attr-line"/>
+<line x1="3760" y1="480" x2="3964.734861558183" y2="514.4907447632287" class="attr-line"/>
+<line x1="3760" y1="480" x2="3851.115585214687" y2="619.650174524875" class="attr-line"/>
+<line x1="3760" y1="480" x2="3668.884414785313" y2="619.650174524875" class="attr-line"/>
+<line x1="3760" y1="480" x2="3555.265138441817" y2="514.4907447632288" class="attr-line"/>
+<line x1="3760" y1="480" x2="3595.8153886817136" y2="383.35908071189635" class="attr-line"/>
+<ellipse cx="3760.0" cy="325.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="3760.0" y="325.0" class="attr-pk-txt">audit_id</text>
+<ellipse cx="3924.2" cy="383.4" rx="51.4" ry="15" class="attr-oval"/>
+<text x="3924.2" y="383.4" class="attr-txt">entity_name</text>
+<ellipse cx="3964.7" cy="514.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3964.7" y="514.5" class="attr-txt">entity_id</text>
+<ellipse cx="3851.1" cy="619.7" rx="51.4" ry="15" class="attr-oval"/>
+<text x="3851.1" y="619.7" class="attr-txt">action_type</text>
+<ellipse cx="3668.9" cy="619.7" rx="71.8" ry="15" class="attr-oval"/>
+<text x="3668.9" y="619.7" class="attr-txt">performed_by [FK]</text>
+<ellipse cx="3555.3" cy="514.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3555.3" y="514.5" class="attr-txt">details</text>
+<ellipse cx="3595.8" cy="383.4" rx="51.4" ry="15" class="attr-derived"/>
+<text x="3595.8" y="383.4" class="attr-txt">action_time</text>
+<rect x="3677.5" y="458.0" width="165" height="44" class="entity-box"/>
+<text x="3760" y="480" class="entity-lbl">audit_logs</text>
+<line x1="2480" y1="1480" x2="2480.0" y2="1325.0" class="attr-line"/>
+<line x1="2480" y1="1480" x2="2690.0" y2="1480.0" class="attr-line"/>
+<line x1="2480" y1="1480" x2="2480.0" y2="1635.0" class="attr-line"/>
+<line x1="2480" y1="1480" x2="2270.0" y2="1480.0" class="attr-line"/>
+<ellipse cx="2480.0" cy="1325.0" rx="61.6" ry="15" class="attr-pk"/>
+<text x="2480.0" y="1325.0" class="attr-pk-txt">certificate_id</text>
+<ellipse cx="2690.0" cy="1480.0" rx="75.2" ry="15" class="attr-oval"/>
+<text x="2690.0" y="1480.0" class="attr-txt">enrollment_id [FK]</text>
+<ellipse cx="2480.0" cy="1635.0" rx="68.4" ry="15" class="attr-oval"/>
+<text x="2480.0" y="1635.0" class="attr-txt">certificate_code</text>
+<ellipse cx="2270.0" cy="1480.0" rx="46.0" ry="15" class="attr-derived"/>
+<text x="2270.0" y="1480.0" class="attr-txt">issued_at</text>
+<rect x="2397.5" y="1458.0" width="165" height="44" class="entity-box"/>
+<text x="2480" y="1480" class="entity-lbl">certificates</text>
+<line x1="1840" y1="1480" x2="1840.0" y2="1325.0" class="attr-line"/>
+<line x1="1840" y1="1480" x2="2021.865334794732" y2="1557.5" class="attr-line"/>
+<line x1="1840" y1="1480" x2="1658.134665205268" y2="1557.5" class="attr-line"/>
+<ellipse cx="1840.0" cy="1325.0" rx="58.2" ry="15" class="attr-pk"/>
+<text x="1840.0" y="1325.0" class="attr-pk-txt">enrollment_id</text>
+<ellipse cx="2021.9" cy="1557.5" rx="71.8" ry="15" class="attr-oval"/>
+<text x="2021.9" y="1557.5" class="attr-txt">completion_status</text>
+<ellipse cx="1658.1" cy="1557.5" rx="54.8" ry="15" class="attr-oval"/>
+<text x="1658.1" y="1557.5" class="attr-txt">completed_at</text>
+<rect x="1757.5" y="1458.0" width="165" height="44" class="weak-outer"/>
+<rect x="1761.5" y="1462.0" width="157" height="36" class="weak-inner"/>
+<text x="1840" y="1480" class="entity-lbl">completions</text>
+<line x1="1840" y1="980" x2="1840.0" y2="825.0" class="attr-line"/>
+<line x1="1840" y1="980" x2="2004.1846113182862" y2="883.3590807118964" class="attr-line"/>
+<line x1="1840" y1="980" x2="2044.734861558183" y2="1014.4907447632287" class="attr-line"/>
+<line x1="1840" y1="980" x2="1931.1155852146871" y2="1119.650174524875" class="attr-line"/>
+<line x1="1840" y1="980" x2="1748.8844147853129" y2="1119.650174524875" class="attr-line"/>
+<line x1="1840" y1="980" x2="1635.265138441817" y2="1014.4907447632288" class="attr-line"/>
+<line x1="1840" y1="980" x2="1675.8153886817138" y2="883.3590807118964" class="attr-line"/>
+<ellipse cx="1840.0" cy="825.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="1840.0" y="825.0" class="attr-pk-txt">course_id</text>
+<ellipse cx="2004.2" cy="883.4" rx="48.0" ry="15" class="attr-pk"/>
+<text x="2004.2" y="883.4" class="attr-pk-txt">teacher_id</text>
+<ellipse cx="2044.7" cy="1014.5" rx="65.0" ry="15" class="attr-oval"/>
+<text x="2044.7" y="1014.5" class="attr-txt">instructor_role</text>
+<ellipse cx="1931.1" cy="1119.7" rx="58.2" ry="15" class="attr-oval"/>
+<text x="1931.1" y="1119.7" class="attr-txt">is_authorized</text>
+<ellipse cx="1748.9" cy="1119.7" rx="51.4" ry="15" class="attr-derived"/>
+<text x="1748.9" y="1119.7" class="attr-txt">assigned_at</text>
+<ellipse cx="1635.3" cy="1014.5" rx="68.4" ry="15" class="attr-oval"/>
+<text x="1635.3" y="1014.5" class="attr-txt">offering_id [FK]</text>
+<ellipse cx="1675.8" cy="883.4" rx="61.6" ry="15" class="attr-oval"/>
+<text x="1675.8" y="883.4" class="attr-txt">role_in_course</text>
+<rect x="1740.5" y="958.0" width="199.0" height="44" class="weak-outer"/>
+<rect x="1744.5" y="962.0" width="191.0" height="36" class="weak-inner"/>
+<text x="1840" y="980" class="entity-lbl">course_instructors</text>
+<line x1="1200" y1="980" x2="1200.0" y2="825.0" class="attr-line"/>
+<line x1="1200" y1="980" x2="1364.1846113182862" y2="883.3590807118964" class="attr-line"/>
+<line x1="1200" y1="980" x2="1404.734861558183" y2="1014.4907447632287" class="attr-line"/>
+<line x1="1200" y1="980" x2="1291.1155852146871" y2="1119.650174524875" class="attr-line"/>
+<line x1="1200" y1="980" x2="1108.8844147853129" y2="1119.650174524875" class="attr-line"/>
+<line x1="1200" y1="980" x2="995.265138441817" y2="1014.4907447632288" class="attr-line"/>
+<line x1="1200" y1="980" x2="1035.8153886817138" y2="883.3590807118964" class="attr-line"/>
+<ellipse cx="1200.0" cy="825.0" rx="51.4" ry="15" class="attr-pk"/>
+<text x="1200.0" y="825.0" class="attr-pk-txt">offering_id</text>
+<ellipse cx="1364.2" cy="883.4" rx="61.6" ry="15" class="attr-oval"/>
+<text x="1364.2" y="883.4" class="attr-txt">course_id [FK]</text>
+<ellipse cx="1404.7" cy="1014.5" rx="54.8" ry="15" class="attr-oval"/>
+<text x="1404.7" y="1014.5" class="attr-txt">term_id [FK]</text>
+<ellipse cx="1291.1" cy="1119.7" rx="54.8" ry="15" class="attr-oval"/>
+<text x="1291.1" y="1119.7" class="attr-txt">section_name</text>
+<ellipse cx="1108.9" cy="1119.7" rx="54.8" ry="15" class="attr-oval"/>
+<text x="1108.9" y="1119.7" class="attr-txt">max_capacity</text>
+<ellipse cx="995.3" cy="1014.5" rx="61.6" ry="15" class="attr-oval"/>
+<text x="995.3" y="1014.5" class="attr-txt">enrolled_count</text>
+<ellipse cx="1035.8" cy="883.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1035.8" y="883.4" class="attr-txt">status</text>
+<rect x="1110.0" y="958.0" width="180.0" height="44" class="entity-box"/>
+<text x="1200" y="980" class="entity-lbl">course_offerings</text>
+<line x1="560" y1="980" x2="560.0" y2="825.0" class="attr-line"/>
+<line x1="560" y1="980" x2="708.492424049175" y2="870.3984489160852" class="attr-line"/>
+<line x1="560" y1="980" x2="770.0" y2="980.0" class="attr-line"/>
+<line x1="560" y1="980" x2="708.492424049175" y2="1089.601551083915" class="attr-line"/>
+<line x1="560" y1="980" x2="560.0" y2="1135.0" class="attr-line"/>
+<line x1="560" y1="980" x2="411.50757595082507" y2="1089.601551083915" class="attr-line"/>
+<line x1="560" y1="980" x2="350.0" y2="980.0" class="attr-line"/>
+<line x1="560" y1="980" x2="411.50757595082496" y2="870.3984489160852" class="attr-line"/>
+<ellipse cx="560.0" cy="825.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="560.0" y="825.0" class="attr-pk-txt">course_id</text>
+<ellipse cx="708.5" cy="870.4" rx="51.4" ry="15" class="attr-oval"/>
+<text x="708.5" y="870.4" class="attr-txt">course_code</text>
+<ellipse cx="770.0" cy="980.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="770.0" y="980.0" class="attr-txt">title</text>
+<ellipse cx="708.5" cy="1089.6" rx="51.4" ry="15" class="attr-oval"/>
+<text x="708.5" y="1089.6" class="attr-txt">description</text>
+<ellipse cx="560.0" cy="1135.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="560.0" y="1135.0" class="attr-txt">status</text>
+<ellipse cx="411.5" cy="1089.6" rx="48.0" ry="15" class="attr-derived"/>
+<text x="411.5" y="1089.6" class="attr-txt">created_at</text>
+<ellipse cx="350.0" cy="980.0" rx="75.2" ry="15" class="attr-oval"/>
+<text x="350.0" y="980.0" class="attr-txt">department_id [FK]</text>
+<ellipse cx="411.5" cy="870.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="411.5" y="870.4" class="attr-txt">credits</text>
+<rect x="477.5" y="958.0" width="165" height="44" class="entity-box"/>
+<text x="560" y="980" class="entity-lbl">courses</text>
+<line x1="560" y1="480" x2="560.0" y2="325.0" class="attr-line"/>
+<line x1="560" y1="480" x2="741.8653347947321" y2="402.5" class="attr-line"/>
+<line x1="560" y1="480" x2="741.8653347947321" y2="557.5" class="attr-line"/>
+<line x1="560" y1="480" x2="560.0" y2="635.0" class="attr-line"/>
+<line x1="560" y1="480" x2="378.1346652052679" y2="557.5" class="attr-line"/>
+<line x1="560" y1="480" x2="378.1346652052679" y2="402.5" class="attr-line"/>
+<ellipse cx="560.0" cy="325.0" rx="58.2" ry="15" class="attr-pk"/>
+<text x="560.0" y="325.0" class="attr-pk-txt">department_id</text>
+<ellipse cx="741.9" cy="402.5" rx="65.0" ry="15" class="attr-oval"/>
+<text x="741.9" y="402.5" class="attr-txt">department_code</text>
+<ellipse cx="741.9" cy="557.5" rx="65.0" ry="15" class="attr-oval"/>
+<text x="741.9" y="557.5" class="attr-txt">department_name</text>
+<ellipse cx="560.0" cy="635.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="560.0" y="635.0" class="attr-txt">building</text>
+<ellipse cx="378.1" cy="557.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="378.1" y="557.5" class="attr-txt">is_active</text>
+<ellipse cx="378.1" cy="402.5" rx="48.0" ry="15" class="attr-derived"/>
+<text x="378.1" y="402.5" class="attr-txt">created_at</text>
+<rect x="477.5" y="458.0" width="165" height="44" class="entity-box"/>
+<text x="560" y="480" class="entity-lbl">departments</text>
+<line x1="560" y1="1480" x2="560.0" y2="1325.0" class="attr-line"/>
+<line x1="560" y1="1480" x2="708.492424049175" y2="1370.398448916085" class="attr-line"/>
+<line x1="560" y1="1480" x2="770.0" y2="1480.0" class="attr-line"/>
+<line x1="560" y1="1480" x2="708.492424049175" y2="1589.601551083915" class="attr-line"/>
+<line x1="560" y1="1480" x2="560.0" y2="1635.0" class="attr-line"/>
+<line x1="560" y1="1480" x2="411.50757595082507" y2="1589.601551083915" class="attr-line"/>
+<line x1="560" y1="1480" x2="350.0" y2="1480.0" class="attr-line"/>
+<line x1="560" y1="1480" x2="411.50757595082496" y2="1370.398448916085" class="attr-line"/>
+<ellipse cx="560.0" cy="1325.0" rx="58.2" ry="15" class="attr-pk"/>
+<text x="560.0" y="1325.0" class="attr-pk-txt">enrollment_id</text>
+<ellipse cx="708.5" cy="1370.4" rx="65.0" ry="15" class="attr-oval"/>
+<text x="708.5" y="1370.4" class="attr-txt">student_id [FK]</text>
+<ellipse cx="770.0" cy="1480.0" rx="61.6" ry="15" class="attr-oval"/>
+<text x="770.0" y="1480.0" class="attr-txt">course_id [FK]</text>
+<ellipse cx="708.5" cy="1589.6" rx="51.4" ry="15" class="attr-derived"/>
+<text x="708.5" y="1589.6" class="attr-txt">enrolled_at</text>
+<ellipse cx="560.0" cy="1635.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="560.0" y="1635.0" class="attr-txt">status</text>
+<ellipse cx="411.5" cy="1589.6" rx="68.4" ry="15" class="attr-derived"/>
+<text x="411.5" y="1589.6" class="attr-txt">active_course_id</text>
+<ellipse cx="350.0" cy="1480.0" rx="68.4" ry="15" class="attr-oval"/>
+<text x="350.0" y="1480.0" class="attr-txt">offering_id [FK]</text>
+<ellipse cx="411.5" cy="1370.4" rx="82.0" ry="15" class="attr-oval"/>
+<text x="411.5" y="1370.4" class="attr-txt">total_attendance_pct</text>
+<rect x="477.5" y="1458.0" width="165" height="44" class="entity-box"/>
+<text x="560" y="1480" class="entity-lbl">enrollments</text>
+<line x1="3760" y1="1980" x2="3760.0" y2="1825.0" class="attr-line"/>
+<line x1="3760" y1="1980" x2="3924.1846113182864" y2="1883.3590807118962" class="attr-line"/>
+<line x1="3760" y1="1980" x2="3964.734861558183" y2="2014.4907447632288" class="attr-line"/>
+<line x1="3760" y1="1980" x2="3851.115585214687" y2="2119.650174524875" class="attr-line"/>
+<line x1="3760" y1="1980" x2="3668.884414785313" y2="2119.650174524875" class="attr-line"/>
+<line x1="3760" y1="1980" x2="3555.265138441817" y2="2014.4907447632288" class="attr-line"/>
+<line x1="3760" y1="1980" x2="3595.8153886817136" y2="1883.3590807118962" class="attr-line"/>
+<ellipse cx="3760.0" cy="1825.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="3760.0" y="1825.0" class="attr-pk-txt">change_id</text>
+<ellipse cx="3924.2" cy="1883.4" rx="58.2" ry="15" class="attr-oval"/>
+<text x="3924.2" y="1883.4" class="attr-txt">grade_id [FK]</text>
+<ellipse cx="3964.7" cy="2014.5" rx="65.0" ry="15" class="attr-oval"/>
+<text x="3964.7" y="2014.5" class="attr-txt">changed_by [FK]</text>
+<ellipse cx="3851.1" cy="2119.7" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3851.1" y="2119.7" class="attr-txt">old_score</text>
+<ellipse cx="3668.9" cy="2119.7" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3668.9" y="2119.7" class="attr-txt">new_score</text>
+<ellipse cx="3555.3" cy="2014.5" rx="48.0" ry="15" class="attr-derived"/>
+<text x="3555.3" y="2014.5" class="attr-txt">changed_at</text>
+<ellipse cx="3595.8" cy="1883.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3595.8" y="1883.4" class="attr-txt">reason</text>
+<rect x="3651.0" y="1958.0" width="218.0" height="44" class="entity-box"/>
+<text x="3760" y="1980" class="entity-lbl">grade_change_history</text>
+<line x1="3120" y1="1980" x2="3120.0" y2="1800.0" class="attr-line"/>
+<line x1="3120" y1="1980" x2="3277.4829643732023" y2="1842.112000238584" class="attr-line"/>
+<line x1="3120" y1="1980" x2="3361.277899487991" y2="1948.7433280199525" class="attr-line"/>
+<line x1="3120" y1="1980" x2="3332.1762239271875" y2="2070.0" class="attr-line"/>
+<line x1="3120" y1="1980" x2="3203.794935114789" y2="2149.1446717414633" class="attr-line"/>
+<line x1="3120" y1="1980" x2="3036.205064885211" y2="2149.1446717414638" class="attr-line"/>
+<line x1="3120" y1="1980" x2="2907.8237760728125" y2="2070.0" class="attr-line"/>
+<line x1="3120" y1="1980" x2="2878.722100512009" y2="1948.7433280199525" class="attr-line"/>
+<line x1="3120" y1="1980" x2="2962.5170356267977" y2="1842.112000238584" class="attr-line"/>
+<ellipse cx="3120.0" cy="1800.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="3120.0" y="1800.0" class="attr-pk-txt">grade_id</text>
+<ellipse cx="3277.5" cy="1842.1" rx="75.2" ry="15" class="attr-oval"/>
+<text x="3277.5" y="1842.1" class="attr-txt">enrollment_id [FK]</text>
+<ellipse cx="3361.3" cy="1948.7" rx="51.4" ry="15" class="attr-oval"/>
+<text x="3361.3" y="1948.7" class="attr-txt">final_score</text>
+<ellipse cx="3332.2" cy="2070.0" rx="54.8" ry="15" class="attr-derived"/>
+<text x="3332.2" y="2070.0" class="attr-txt">letter_grade</text>
+<ellipse cx="3203.8" cy="2149.1" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3203.8" y="2149.1" class="attr-txt">published</text>
+<ellipse cx="3036.2" cy="2149.1" rx="54.8" ry="15" class="attr-oval"/>
+<text x="3036.2" y="2149.1" class="attr-txt">published_at</text>
+<ellipse cx="2907.8" cy="2070.0" rx="48.0" ry="15" class="attr-derived"/>
+<text x="2907.8" y="2070.0" class="attr-txt">updated_at</text>
+<ellipse cx="2878.7" cy="1948.7" rx="75.2" ry="15" class="attr-oval"/>
+<text x="2878.7" y="1948.7" class="attr-txt">submission_id [FK]</text>
+<ellipse cx="2962.5" cy="1842.1" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2962.5" y="1842.1" class="attr-txt">feedback</text>
+<rect x="3037.5" y="1958.0" width="165" height="44" class="entity-box"/>
+<text x="3120" y="1980" class="entity-lbl">grades</text>
+<line x1="3760" y1="980" x2="3760.0" y2="825.0" class="attr-line"/>
+<line x1="3760" y1="980" x2="3760.0" y2="1135.0" class="attr-line"/>
+<ellipse cx="3760.0" cy="825.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="3760.0" y="825.0" class="attr-pk-txt">lesson_id</text>
+<ellipse cx="3760.0" cy="1135.0" rx="88.8" ry="15" class="attr-pk"/>
+<text x="3760.0" y="1135.0" class="attr-pk-txt">prerequisite_lesson_id</text>
+<rect x="3651.0" y="958.0" width="218.0" height="44" class="weak-outer"/>
+<rect x="3655.0" y="962.0" width="210.0" height="36" class="weak-inner"/>
+<text x="3760" y="980" class="entity-lbl">lesson_prerequisites</text>
+<line x1="1200" y1="1480" x2="1200.0" y2="1325.0" class="attr-line"/>
+<line x1="1200" y1="1480" x2="1381.865334794732" y2="1557.5" class="attr-line"/>
+<line x1="1200" y1="1480" x2="1018.1346652052679" y2="1557.5" class="attr-line"/>
+<ellipse cx="1200.0" cy="1325.0" rx="58.2" ry="15" class="attr-pk"/>
+<text x="1200.0" y="1325.0" class="attr-pk-txt">enrollment_id</text>
+<ellipse cx="1381.9" cy="1557.5" rx="46.0" ry="15" class="attr-pk"/>
+<text x="1381.9" y="1557.5" class="attr-pk-txt">lesson_id</text>
+<ellipse cx="1018.1" cy="1557.5" rx="54.8" ry="15" class="attr-derived"/>
+<text x="1018.1" y="1557.5" class="attr-txt">completed_at</text>
+<rect x="1114.75" y="1458.0" width="170.5" height="44" class="weak-outer"/>
+<rect x="1118.75" y="1462.0" width="162.5" height="36" class="weak-inner"/>
+<text x="1200" y="1480" class="entity-lbl">lesson_progress</text>
+<line x1="3120" y1="980" x2="3120.0" y2="825.0" class="attr-line"/>
+<line x1="3120" y1="980" x2="3268.492424049175" y2="870.3984489160852" class="attr-line"/>
+<line x1="3120" y1="980" x2="3330.0" y2="980.0" class="attr-line"/>
+<line x1="3120" y1="980" x2="3268.492424049175" y2="1089.601551083915" class="attr-line"/>
+<line x1="3120" y1="980" x2="3120.0" y2="1135.0" class="attr-line"/>
+<line x1="3120" y1="980" x2="2971.507575950825" y2="1089.601551083915" class="attr-line"/>
+<line x1="3120" y1="980" x2="2910.0" y2="980.0" class="attr-line"/>
+<line x1="3120" y1="980" x2="2971.507575950825" y2="870.3984489160852" class="attr-line"/>
+<ellipse cx="3120.0" cy="825.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="3120.0" y="825.0" class="attr-pk-txt">lesson_id</text>
+<ellipse cx="3268.5" cy="870.4" rx="61.6" ry="15" class="attr-oval"/>
+<text x="3268.5" y="870.4" class="attr-txt">module_id [FK]</text>
+<ellipse cx="3330.0" cy="980.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="3330.0" y="980.0" class="attr-txt">title</text>
+<ellipse cx="3268.5" cy="1089.6" rx="54.8" ry="15" class="attr-oval"/>
+<text x="3268.5" y="1089.6" class="attr-txt">content_text</text>
+<ellipse cx="3120.0" cy="1135.0" rx="51.4" ry="15" class="attr-oval"/>
+<text x="3120.0" y="1135.0" class="attr-txt">sequence_no</text>
+<ellipse cx="2971.5" cy="1089.6" rx="54.8" ry="15" class="attr-oval"/>
+<text x="2971.5" y="1089.6" class="attr-txt">release_date</text>
+<ellipse cx="2910.0" cy="980.0" rx="58.2" ry="15" class="attr-oval"/>
+<text x="2910.0" y="980.0" class="attr-txt">is_restricted</text>
+<ellipse cx="2971.5" cy="870.4" rx="92.2" ry="15" class="attr-oval"/>
+<text x="2971.5" y="870.4" class="attr-txt">required_for_completion</text>
+<rect x="3037.5" y="958.0" width="165" height="44" class="entity-box"/>
+<text x="3120" y="980" class="entity-lbl">lessons</text>
+<line x1="2480" y1="980" x2="2480.0" y2="825.0" class="attr-line"/>
+<line x1="2480" y1="980" x2="2679.7218684219824" y2="932.1023658718832" class="attr-line"/>
+<line x1="2480" y1="980" x2="2603.4349029814193" y2="1105.3976341281168" class="attr-line"/>
+<line x1="2480" y1="980" x2="2356.5650970185807" y2="1105.3976341281168" class="attr-line"/>
+<line x1="2480" y1="980" x2="2280.2781315780176" y2="932.1023658718832" class="attr-line"/>
+<ellipse cx="2480.0" cy="825.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="2480.0" y="825.0" class="attr-pk-txt">module_id</text>
+<ellipse cx="2679.7" cy="932.1" rx="61.6" ry="15" class="attr-oval"/>
+<text x="2679.7" y="932.1" class="attr-txt">course_id [FK]</text>
+<ellipse cx="2603.4" cy="1105.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2603.4" y="1105.4" class="attr-txt">title</text>
+<ellipse cx="2356.6" cy="1105.4" rx="51.4" ry="15" class="attr-oval"/>
+<text x="2356.6" y="1105.4" class="attr-txt">description</text>
+<ellipse cx="2280.3" cy="932.1" rx="51.4" ry="15" class="attr-oval"/>
+<text x="2280.3" y="932.1" class="attr-txt">sequence_no</text>
+<rect x="2397.5" y="958.0" width="165" height="44" class="entity-box"/>
+<text x="2480" y="980" class="entity-lbl">modules</text>
+<line x1="1840" y1="2480" x2="1840.0" y2="2325.0" class="attr-line"/>
+<line x1="1840" y1="2480" x2="2039.7218684219822" y2="2432.102365871883" class="attr-line"/>
+<line x1="1840" y1="2480" x2="1963.4349029814193" y2="2605.397634128117" class="attr-line"/>
+<line x1="1840" y1="2480" x2="1716.5650970185807" y2="2605.397634128117" class="attr-line"/>
+<line x1="1840" y1="2480" x2="1640.2781315780178" y2="2432.102365871883" class="attr-line"/>
+<ellipse cx="1840.0" cy="2325.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="1840.0" y="2325.0" class="attr-pk-txt">option_id</text>
+<ellipse cx="2039.7" cy="2432.1" rx="68.4" ry="15" class="attr-oval"/>
+<text x="2039.7" y="2432.1" class="attr-txt">question_id [FK]</text>
+<ellipse cx="1963.4" cy="2605.4" rx="51.4" ry="15" class="attr-oval"/>
+<text x="1963.4" y="2605.4" class="attr-txt">option_text</text>
+<ellipse cx="1716.6" cy="2605.4" rx="48.0" ry="15" class="attr-oval"/>
+<text x="1716.6" y="2605.4" class="attr-txt">is_correct</text>
+<ellipse cx="1640.3" cy="2432.1" rx="51.4" ry="15" class="attr-oval"/>
+<text x="1640.3" y="2432.1" class="attr-txt">sequence_no</text>
+<rect x="1757.5" y="2458.0" width="165" height="44" class="entity-box"/>
+<text x="1840" y="2480" class="entity-lbl">quiz_options</text>
+<line x1="1200" y1="2480" x2="1200.0" y2="2325.0" class="attr-line"/>
+<line x1="1200" y1="2480" x2="1399.7218684219822" y2="2432.102365871883" class="attr-line"/>
+<line x1="1200" y1="2480" x2="1323.4349029814193" y2="2605.397634128117" class="attr-line"/>
+<line x1="1200" y1="2480" x2="1076.5650970185807" y2="2605.397634128117" class="attr-line"/>
+<line x1="1200" y1="2480" x2="1000.2781315780178" y2="2432.102365871883" class="attr-line"/>
+<ellipse cx="1200.0" cy="2325.0" rx="51.4" ry="15" class="attr-pk"/>
+<text x="1200.0" y="2325.0" class="attr-pk-txt">question_id</text>
+<ellipse cx="1399.7" cy="2432.1" rx="54.8" ry="15" class="attr-oval"/>
+<text x="1399.7" y="2432.1" class="attr-txt">quiz_id [FK]</text>
+<ellipse cx="1323.4" cy="2605.4" rx="58.2" ry="15" class="attr-oval"/>
+<text x="1323.4" y="2605.4" class="attr-txt">question_text</text>
+<ellipse cx="1076.6" cy="2605.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1076.6" y="2605.4" class="attr-txt">points</text>
+<ellipse cx="1000.3" cy="2432.1" rx="51.4" ry="15" class="attr-oval"/>
+<text x="1000.3" y="2432.1" class="attr-txt">sequence_no</text>
+<rect x="1117.5" y="2458.0" width="165" height="44" class="entity-box"/>
+<text x="1200" y="2480" class="entity-lbl">quiz_questions</text>
+<line x1="560" y1="2480" x2="560.0" y2="2325.0" class="attr-line"/>
+<line x1="560" y1="2480" x2="708.492424049175" y2="2370.3984489160853" class="attr-line"/>
+<line x1="560" y1="2480" x2="770.0" y2="2480.0" class="attr-line"/>
+<line x1="560" y1="2480" x2="708.492424049175" y2="2589.6015510839147" class="attr-line"/>
+<line x1="560" y1="2480" x2="560.0" y2="2635.0" class="attr-line"/>
+<line x1="560" y1="2480" x2="411.50757595082507" y2="2589.6015510839147" class="attr-line"/>
+<line x1="560" y1="2480" x2="350.0" y2="2480.0" class="attr-line"/>
+<line x1="560" y1="2480" x2="411.50757595082496" y2="2370.3984489160853" class="attr-line"/>
+<ellipse cx="560.0" cy="2325.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="560.0" y="2325.0" class="attr-pk-txt">quiz_id</text>
+<ellipse cx="708.5" cy="2370.4" rx="61.6" ry="15" class="attr-oval"/>
+<text x="708.5" y="2370.4" class="attr-txt">lesson_id [FK]</text>
+<ellipse cx="770.0" cy="2480.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="770.0" y="2480.0" class="attr-txt">title</text>
+<ellipse cx="708.5" cy="2589.6" rx="46.0" ry="15" class="attr-oval"/>
+<text x="708.5" y="2589.6" class="attr-txt">max_score</text>
+<ellipse cx="560.0" cy="2635.0" rx="68.4" ry="15" class="attr-oval"/>
+<text x="560.0" y="2635.0" class="attr-txt">allowed_attempts</text>
+<ellipse cx="411.5" cy="2589.6" rx="61.6" ry="15" class="attr-oval"/>
+<text x="411.5" y="2589.6" class="attr-txt">available_from</text>
+<ellipse cx="350.0" cy="2480.0" rx="65.0" ry="15" class="attr-oval"/>
+<text x="350.0" y="2480.0" class="attr-txt">available_until</text>
+<ellipse cx="411.5" cy="2370.4" rx="92.2" ry="15" class="attr-oval"/>
+<text x="411.5" y="2370.4" class="attr-txt">required_for_completion</text>
+<rect x="477.5" y="2458.0" width="165" height="44" class="entity-box"/>
+<text x="560" y="2480" class="entity-lbl">quizzes</text>
+<line x1="3760" y1="1480" x2="3760.0" y2="1325.0" class="attr-line"/>
+<line x1="3760" y1="1480" x2="3941.865334794732" y2="1557.5" class="attr-line"/>
+<line x1="3760" y1="1480" x2="3578.134665205268" y2="1557.5" class="attr-line"/>
+<ellipse cx="3760.0" cy="1325.0" rx="48.0" ry="15" class="attr-pk"/>
+<text x="3760.0" y="1325.0" class="attr-pk-txt">version_no</text>
+<ellipse cx="3941.9" cy="1557.5" rx="51.4" ry="15" class="attr-oval"/>
+<text x="3941.9" y="1557.5" class="attr-txt">description</text>
+<ellipse cx="3578.1" cy="1557.5" rx="48.0" ry="15" class="attr-derived"/>
+<text x="3578.1" y="1557.5" class="attr-txt">applied_at</text>
+<rect x="3674.75" y="1458.0" width="170.5" height="44" class="entity-box"/>
+<text x="3760" y="1480" class="entity-lbl">schema_versions</text>
+<line x1="2480" y1="480" x2="2480.0" y2="325.0" class="attr-line"/>
+<line x1="2480" y1="480" x2="2628.492424049175" y2="370.39844891608516" class="attr-line"/>
+<line x1="2480" y1="480" x2="2690.0" y2="480.0" class="attr-line"/>
+<line x1="2480" y1="480" x2="2628.492424049175" y2="589.6015510839148" class="attr-line"/>
+<line x1="2480" y1="480" x2="2480.0" y2="635.0" class="attr-line"/>
+<line x1="2480" y1="480" x2="2331.507575950825" y2="589.6015510839148" class="attr-line"/>
+<line x1="2480" y1="480" x2="2270.0" y2="480.0" class="attr-line"/>
+<line x1="2480" y1="480" x2="2331.507575950825" y2="370.39844891608516" class="attr-line"/>
+<ellipse cx="2480.0" cy="325.0" rx="48.0" ry="15" class="attr-pk"/>
+<text x="2480.0" y="325.0" class="attr-pk-txt">student_id</text>
+<ellipse cx="2628.5" cy="370.4" rx="54.8" ry="15" class="attr-oval"/>
+<text x="2628.5" y="370.4" class="attr-txt">user_id [FK]</text>
+<ellipse cx="2690.0" cy="480.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2690.0" y="480.0" class="attr-txt">roll_no</text>
+<ellipse cx="2628.5" cy="589.6" rx="58.2" ry="15" class="attr-oval"/>
+<text x="2628.5" y="589.6" class="attr-txt">enrollment_no</text>
+<ellipse cx="2480.0" cy="635.0" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2480.0" y="635.0" class="attr-txt">phone</text>
+<ellipse cx="2331.5" cy="589.6" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2331.5" y="589.6" class="attr-txt">dob</text>
+<ellipse cx="2270.0" cy="480.0" rx="68.4" ry="15" class="attr-oval"/>
+<text x="2270.0" y="480.0" class="attr-txt">current_semester</text>
+<ellipse cx="2331.5" cy="370.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2331.5" y="370.4" class="attr-txt">cgpa</text>
+<rect x="2397.5" y="458.0" width="165" height="44" class="entity-box"/>
+<text x="2480" y="480" class="entity-lbl">students</text>
+<line x1="2480" y1="1980" x2="2480.0" y2="1800.0" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2624.007386811656" y2="1834.3769410125094" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2713.008846492313" y2="1924.3769410125094" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2713.008846492313" y2="2035.6230589874906" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2624.007386811656" y2="2125.6230589874904" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2480.0" y2="2160.0" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2335.992613188344" y2="2125.6230589874904" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2246.991153507687" y2="2035.6230589874906" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2246.991153507687" y2="1924.3769410125094" class="attr-line"/>
+<line x1="2480" y1="1980" x2="2335.992613188344" y2="1834.3769410125094" class="attr-line"/>
+<ellipse cx="2480.0" cy="1800.0" rx="58.2" ry="15" class="attr-pk"/>
+<text x="2480.0" y="1800.0" class="attr-pk-txt">submission_id</text>
+<ellipse cx="2624.0" cy="1834.4" rx="75.2" ry="15" class="attr-oval"/>
+<text x="2624.0" y="1834.4" class="attr-txt">assignment_id [FK]</text>
+<ellipse cx="2713.0" cy="1924.4" rx="75.2" ry="15" class="attr-oval"/>
+<text x="2713.0" y="1924.4" class="attr-txt">enrollment_id [FK]</text>
+<ellipse cx="2713.0" cy="2035.6" rx="65.0" ry="15" class="attr-oval"/>
+<text x="2713.0" y="2035.6" class="attr-txt">submission_text</text>
+<ellipse cx="2624.0" cy="2125.6" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2624.0" y="2125.6" class="attr-txt">file_path</text>
+<ellipse cx="2480.0" cy="2160.0" rx="54.8" ry="15" class="attr-derived"/>
+<text x="2480.0" y="2160.0" class="attr-txt">submitted_at</text>
+<ellipse cx="2336.0" cy="2125.6" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2336.0" y="2125.6" class="attr-txt">status</text>
+<ellipse cx="2247.0" cy="2035.6" rx="61.6" ry="15" class="attr-oval"/>
+<text x="2247.0" y="2035.6" class="attr-txt">marks_obtained</text>
+<ellipse cx="2247.0" cy="1924.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2247.0" y="1924.4" class="attr-txt">feedback</text>
+<ellipse cx="2336.0" cy="1834.4" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2336.0" y="1834.4" class="attr-txt">graded_at</text>
+<rect x="2397.5" y="1958.0" width="165" height="44" class="entity-box"/>
+<text x="2480" y="1980" class="entity-lbl">submissions</text>
+<line x1="3120" y1="480" x2="3120.0" y2="325.0" class="attr-line"/>
+<line x1="3120" y1="480" x2="3301.865334794732" y2="402.5" class="attr-line"/>
+<line x1="3120" y1="480" x2="3301.865334794732" y2="557.5" class="attr-line"/>
+<line x1="3120" y1="480" x2="3120.0" y2="635.0" class="attr-line"/>
+<line x1="3120" y1="480" x2="2938.134665205268" y2="557.5" class="attr-line"/>
+<line x1="3120" y1="480" x2="2938.134665205268" y2="402.5" class="attr-line"/>
+<ellipse cx="3120.0" cy="325.0" rx="48.0" ry="15" class="attr-pk"/>
+<text x="3120.0" y="325.0" class="attr-pk-txt">teacher_id</text>
+<ellipse cx="3301.9" cy="402.5" rx="54.8" ry="15" class="attr-oval"/>
+<text x="3301.9" y="402.5" class="attr-txt">user_id [FK]</text>
+<ellipse cx="3301.9" cy="557.5" rx="58.2" ry="15" class="attr-oval"/>
+<text x="3301.9" y="557.5" class="attr-txt">employee_code</text>
+<ellipse cx="3120.0" cy="635.0" rx="58.2" ry="15" class="attr-oval"/>
+<text x="3120.0" y="635.0" class="attr-txt">qualification</text>
+<ellipse cx="2938.1" cy="557.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2938.1" y="557.5" class="attr-txt">bio</text>
+<ellipse cx="2938.1" cy="402.5" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2938.1" y="402.5" class="attr-txt">phone_no</text>
+<rect x="3037.5" y="458.0" width="165" height="44" class="entity-box"/>
+<text x="3120" y="480" class="entity-lbl">teachers</text>
+<line x1="1840" y1="480" x2="1840.0" y2="300.0" class="attr-line"/>
+<line x1="1840" y1="480" x2="1997.482964373202" y2="342.11200023858396" class="attr-line"/>
+<line x1="1840" y1="480" x2="2081.277899487991" y2="448.7433280199525" class="attr-line"/>
+<line x1="1840" y1="480" x2="2052.1762239271875" y2="570.0" class="attr-line"/>
+<line x1="1840" y1="480" x2="1923.7949351147888" y2="649.1446717414635" class="attr-line"/>
+<line x1="1840" y1="480" x2="1756.2050648852112" y2="649.1446717414635" class="attr-line"/>
+<line x1="1840" y1="480" x2="1627.8237760728125" y2="570.0" class="attr-line"/>
+<line x1="1840" y1="480" x2="1598.722100512009" y2="448.74332801995257" class="attr-line"/>
+<line x1="1840" y1="480" x2="1682.517035626798" y2="342.11200023858396" class="attr-line"/>
+<ellipse cx="1840.0" cy="300.0" rx="46.0" ry="15" class="attr-pk"/>
+<text x="1840.0" y="300.0" class="attr-pk-txt">user_id</text>
+<ellipse cx="1997.5" cy="342.1" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1997.5" y="342.1" class="attr-txt">full_name</text>
+<ellipse cx="2081.3" cy="448.7" rx="46.0" ry="15" class="attr-oval"/>
+<text x="2081.3" y="448.7" class="attr-txt">email</text>
+<ellipse cx="2052.2" cy="570.0" rx="58.2" ry="15" class="attr-oval"/>
+<text x="2052.2" y="570.0" class="attr-txt">password_hash</text>
+<ellipse cx="1923.8" cy="649.1" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1923.8" y="649.1" class="attr-txt">role</text>
+<ellipse cx="1756.2" cy="649.1" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1756.2" y="649.1" class="attr-txt">status</text>
+<ellipse cx="1627.8" cy="570.0" rx="48.0" ry="15" class="attr-derived"/>
+<text x="1627.8" y="570.0" class="attr-txt">created_at</text>
+<ellipse cx="1598.7" cy="448.7" rx="75.2" ry="15" class="attr-oval"/>
+<text x="1598.7" y="448.7" class="attr-txt">department_id [FK]</text>
+<ellipse cx="1682.5" cy="342.1" rx="46.0" ry="15" class="attr-oval"/>
+<text x="1682.5" y="342.1" class="attr-txt">phone</text>
+<rect x="1757.5" y="458.0" width="165" height="44" class="entity-box"/>
+<text x="1840" y="480" class="entity-lbl">users</text>
+<rect x="60" y="2740" width="1180" height="225" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+<text x="85" y="2770" class="box-hdr">Chen ER Notation Legend &amp; Verification Summary</text>
+<rect x="95" y="2788" width="44" height="24" class="entity-box"/>
+<text x="153" y="2804" class="box-txt" style="font-size:13px">Strong Entity (24)</text>
+<rect x="95" y="2823" width="44" height="24" class="weak-outer"/>
+<rect x="98" y="2826" width="38" height="18" class="weak-inner"/>
+<text x="153" y="2839" class="box-txt" style="font-size:13px">Weak / Dependent Entity (6)</text>
+<ellipse cx="117" cy="2870" rx="22" ry="12" class="attr-pk"/>
+<text x="153" y="2874" class="box-txt" style="font-size:13px">Primary Key (Underlined)</text>
+<ellipse cx="117" cy="2905" rx="22" ry="12" class="attr-derived"/>
+<text x="153" y="2909" class="box-txt" style="font-size:13px">Derived / Generated Column (2)</text>
+<polygon points="652,2788 674,2800 652,2812 630,2800" class="rel-diamond"/>
+<text x="688" y="2804" class="box-txt" style="font-size:13px">Declared Foreign Key (41 Solid Links)</text>
+<polygon points="652,2823 674,2835 652,2847 630,2835" class="rel-id-outer"/>
+<polygon points="652,2827 668,2835 652,2843 636,2835" class="rel-id-inner"/>
+<text x="688" y="2839" class="box-txt" style="font-size:13px">Identifying Relationship (Double Diamond)</text>
+<polygon points="652,2858 674,2870 652,2882 630,2870" class="rel-log-diamond"/>
+<text x="688" y="2874" class="box-txt" style="font-size:13px">Logical Relationship (5 Dashed Red Links)</text>
+<text x="85" y="2945" class="box-txt" style="font-size:12px; fill:#475569">Logical links: users.department_id, courses.department_id, enrollments.offering_id, course_instructors.offering_id, grades.submission_id</text>
+<rect x="1270" y="2740" width="2870" height="225" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="8"/>
+<text x="1295" y="2768" class="box-hdr">All 19 Named CHECK Constraints Verified in MySQL 8.0 (INFORMATION_SCHEMA.CHECK_CONSTRAINTS)</text>
+<text x="1295" y="2794" class="box-txt">01. academic_terms.chk_term_dates: (end_date &gt;= start_date)</text>
+<text x="1295" y="2817" class="box-txt">02. assignments.chk_assignment_marks: ((max_marks &gt; 0.00) and (max_marks &lt;= 500.00))</text>
+<text x="1295" y="2840" class="box-txt">03. assignments.chk_assignment_weightage: ((weightage_pct &gt;= 0.00) and (weightage_pct &lt;= 100.00))</text>
+<text x="1295" y="2863" class="box-txt">04. attempts.attempts_chk_1: (attempt_no &gt; 0)</text>
+<text x="1295" y="2886" class="box-txt">05. attempts.attempts_chk_2: (score &gt;= 0)</text>
+<text x="1295" y="2909" class="box-txt">06. course_offerings.chk_offering_capacity: ((max_capacity &gt;= 5) and (max_capacity &lt;= 300))</text>
+<text x="1295" y="2932" class="box-txt">07. course_offerings.chk_offering_enrolled: (enrolled_count &lt;= max_capacity)</text>
+<text x="2235" y="2794" class="box-txt">08. courses.chk_course_credits: ((credits &gt;= 1.0) and (credits &lt;= 10.0))</text>
+<text x="2235" y="2817" class="box-txt">09. enrollments.chk_enrollment_att_pct: ((total_attendance_pct &gt;= 0.00) and (total_attendance_p...</text>
+<text x="2235" y="2840" class="box-txt">10. grades.chk_grade_final_score: (final_score &gt;= 0.00)</text>
+<text x="2235" y="2863" class="box-txt">11. grades.grades_chk_1: (final_score between 0 and 100)</text>
+<text x="2235" y="2886" class="box-txt">12. lesson_prerequisites.lesson_prerequisites_chk_1: (lesson_id &lt;&gt; prerequisite_lesson_id)</text>
+<text x="2235" y="2909" class="box-txt">13. lessons.lessons_chk_1: (sequence_no &gt; 0)</text>
+<text x="2235" y="2932" class="box-txt">14. modules.modules_chk_1: (sequence_no &gt; 0)</text>
+<text x="3175" y="2794" class="box-txt">15. quizzes.quizzes_chk_1: (max_score &gt; 0)</text>
+<text x="3175" y="2817" class="box-txt">16. quizzes.quizzes_chk_2: (allowed_attempts &gt; 0)</text>
+<text x="3175" y="2840" class="box-txt">17. quizzes.quizzes_chk_3: (available_until &gt; available_from)</text>
+<text x="3175" y="2863" class="box-txt">18. students.chk_student_cgpa: ((cgpa &gt;= 0.00) and (cgpa &lt;= 10.00))</text>
+<text x="3175" y="2886" class="box-txt">19. students.chk_student_semester: (current_semester between 1 and 8)</text>
+</svg>

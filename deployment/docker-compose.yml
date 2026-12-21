@@ -1,22 +1,22 @@
-version: '3.8'
-
 services:
   db:
     image: mysql:8.0
     container_name: minilms_mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_ROOT_PASSWORD: ${DB_ADMIN_PASSWORD:?Set DB_ADMIN_PASSWORD in .env}
       MYSQL_DATABASE: ${DB_NAME:-minilms_db}
+      MYSQL_USER: ${DB_USER:-minilms_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       - ../database/schema/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
       - ../database/migrations:/docker-entrypoint-initdb.d/migrations:ro
-    command: --default-authentication-plugin=mysql_native_password --sql-mode="STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION"
+    command: --sql-mode="STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION"
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-root}"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\""]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -31,13 +31,15 @@ services:
       db:
         condition: service_healthy
     environment:
+      FLASK_ENV: ${FLASK_ENV:-production}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Set FLASK_SECRET_KEY in .env}
       DB_HOST: db
       DB_PORT: 3306
-      DB_USER: root
-      DB_PASSWORD: ${DB_PASSWORD:-root}
+      DB_USER: ${DB_USER:-minilms_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       DB_NAME: ${DB_NAME:-minilms_db}
-      SECRET_KEY: ${SECRET_KEY:-production-secret-key-change-me}
-      PORT: 5000
+      DEMO_MODE: ${DEMO_MODE:-false}
+      PORT: ${PORT:-5000}
     ports:
       - "5000:5000"
 

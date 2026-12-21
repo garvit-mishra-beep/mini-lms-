@@ -52,13 +52,13 @@ def transaction():
 def fetch_all(sql, params=()):
     """Execute SQL query and return all rows as list of dicts."""
     with db_cursor() as cur:
-        cur.execute(sql, params)
+        cur.execute(sql, params) if params else cur.execute(sql)
         return cur.fetchall()
 
 def fetch_one(sql, params=()):
     """Execute SQL query and return first row as dict, or None."""
     with db_cursor() as cur:
-        cur.execute(sql, params)
+        cur.execute(sql, params) if params else cur.execute(sql)
         return cur.fetchone()
 
 def execute_query(sql, params=(), commit=True):
@@ -66,7 +66,7 @@ def execute_query(sql, params=(), commit=True):
     con = get_connection()
     try:
         with con.cursor() as cur:
-            cur.execute(sql, params)
+            cur.execute(sql, params) if params else cur.execute(sql)
             rc = cur.rowcount
             last_id = cur.lastrowid
         if commit:

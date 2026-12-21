@@ -489,3 +489,44 @@ LEFT JOIN submissions sub ON a.assignment_id = sub.assignment_id
 LEFT JOIN attempts att ON e.enrollment_id = att.enrollment_id AND att.status = 'COMPLETED'
 GROUP BY c.course_code, c.title
 ORDER BY total_active_enrollees DESC;
+
+-- Q21: GROUP BY + HAVING: Courses with High Enrollment Volume and Low Average Attendance
+SELECT
+    c.course_code,
+    c.title,
+    COUNT(e.enrollment_id) AS active_students,
+    ROUND(AVG(e.total_attendance_pct), 2) AS avg_attendance_pct
+FROM courses c
+JOIN enrollments e ON c.course_id = e.course_id
+WHERE e.status = 'ACTIVE'
+GROUP BY c.course_id, c.course_code, c.title
+HAVING COUNT(e.enrollment_id) >= 2 AND AVG(e.total_attendance_pct) < 95.00
+ORDER BY avg_attendance_pct ASC;
+
+-- Q22: JSON Aggregation: Structured JSON Student Academic & Offering Summary Payload
+SELECT
+    s.student_id,
+    s.roll_no,
+    u.full_name,
+    JSON_OBJECT(
+        'student_id', s.student_id,
+        'cgpa', s.cgpa,
+        'semester', s.current_semester,
+        'enrollments', COALESCE(
+            JSON_ARRAYAGG(
+                JSON_OBJECT(
+                    'course_code', c.course_code,
+                    'status', e.status,
+                    'attendance_pct', e.total_attendance_pct
+                )
+            ),
+            JSON_ARRAY()
+        )
+    ) AS academic_profile_json
+FROM students s
+JOIN users u ON s.user_id = u.user_id
+LEFT JOIN enrollments e ON s.student_id = e.student_id
+LEFT JOIN courses c ON e.course_id = c.course_id
+GROUP BY s.student_id, s.roll_no, u.full_name, s.cgpa, s.current_semester
+ORDER BY s.student_id
+LIMIT 10;

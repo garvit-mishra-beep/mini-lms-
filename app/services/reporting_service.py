@@ -123,10 +123,16 @@ def get_report_catalog():
 def execute_report(report_id: str, filters: dict = None):
     """Execute dynamic query corresponding to report_id with optional filters."""
     filters = filters or {}
+    teacher_id = filters.get('teacher_id')
 
     if report_id == 'OR-01':
         # Student Course Enrollment Roster
-        sql = """
+        where_clause = ""
+        params = []
+        if teacher_id is not None:
+            where_clause = "WHERE EXISTS (SELECT 1 FROM course_instructors ci WHERE ci.course_id = c.course_id AND ci.teacher_id = %s)"
+            params.append(teacher_id)
+        sql = f"""
             SELECT e.enrollment_id, s.roll_no, u.full_name, c.course_code, c.title as course_title,
                    t.term_code, co.section_name, e.status, e.total_attendance_pct
             FROM enrollments e
@@ -135,14 +141,20 @@ def execute_report(report_id: str, filters: dict = None):
             JOIN course_offerings co ON e.offering_id = co.offering_id
             JOIN courses c ON co.course_id = c.course_id
             JOIN academic_terms t ON co.term_id = t.term_id
+            {where_clause}
             ORDER BY c.course_code, s.roll_no
         """
-        rows = fetch_all(sql)
+        rows = fetch_all(sql, tuple(params)) if params else fetch_all(sql)
         headers = ['Enrollment ID', 'Roll No', 'Student Name', 'Course Code', 'Course Title', 'Term', 'Section', 'Status', 'Attendance %']
 
     elif report_id == 'OR-02':
         # Lecture Attendance Register
-        sql = """
+        where_clause = ""
+        params = []
+        if teacher_id is not None:
+            where_clause = "WHERE (s.teacher_id = %s OR EXISTS (SELECT 1 FROM course_instructors ci WHERE ci.course_id = c.course_id AND ci.teacher_id = %s))"
+            params.extend([teacher_id, teacher_id])
+        sql = f"""
             SELECT s.session_id, c.course_code, co.section_name, s.session_date, s.topic_covered,
                    u.full_name as teacher_name,
                    COUNT(ar.enrollment_id) as total_marked,
@@ -154,15 +166,21 @@ def execute_report(report_id: str, filters: dict = None):
             JOIN teachers t ON s.teacher_id = t.teacher_id
             JOIN users u ON t.user_id = u.user_id
             LEFT JOIN attendance_records ar ON s.session_id = ar.session_id
+            {where_clause}
             GROUP BY s.session_id, c.course_code, co.section_name, s.session_date, s.topic_covered, u.full_name
             ORDER BY s.session_date DESC
         """
-        rows = fetch_all(sql)
+        rows = fetch_all(sql, tuple(params)) if params else fetch_all(sql)
         headers = ['Session ID', 'Course Code', 'Section', 'Date', 'Topic Covered', 'Faculty', 'Marked Count', 'Present', 'Absent']
 
     elif report_id == 'OR-03':
         # Assignment Submissions & Evaluation Status
-        sql = """
+        where_clause = ""
+        params = []
+        if teacher_id is not None:
+            where_clause = "WHERE EXISTS (SELECT 1 FROM course_instructors ci WHERE ci.course_id = c.course_id AND ci.teacher_id = %s)"
+            params.append(teacher_id)
+        sql = f"""
             SELECT sub.submission_id, a.title as assignment_title, c.course_code, s.roll_no, u.full_name as student_name,
                    sub.submitted_at, sub.status as evaluation_status, sub.marks_obtained, a.max_marks,
                    sub.graded_at
@@ -173,14 +191,20 @@ def execute_report(report_id: str, filters: dict = None):
             JOIN enrollments e ON sub.enrollment_id = e.enrollment_id
             JOIN students s ON e.student_id = s.student_id
             JOIN users u ON s.user_id = u.user_id
+            {where_clause}
             ORDER BY sub.submitted_at DESC
         """
-        rows = fetch_all(sql)
+        rows = fetch_all(sql, tuple(params)) if params else fetch_all(sql)
         headers = ['Submission ID', 'Assignment', 'Course', 'Roll No', 'Student Name', 'Submitted At', 'Status', 'Marks', 'Max Marks', 'Graded At']
 
     elif report_id == 'OR-04':
         # Official Published Grades
-        sql = """
+        where_clause = ""
+        params = []
+        if teacher_id is not None:
+            where_clause = "WHERE EXISTS (SELECT 1 FROM course_instructors ci WHERE ci.course_id = c.course_id AND ci.teacher_id = %s)"
+            params.append(teacher_id)
+        sql = f"""
             SELECT g.grade_id, s.roll_no, u.full_name as student_name, c.course_code, c.title as course_title,
                    g.final_score, g.letter_grade, CASE WHEN g.published = 1 THEN 'PUBLISHED' ELSE 'DRAFT' END as publish_status,
                    g.published_at
@@ -189,14 +213,20 @@ def execute_report(report_id: str, filters: dict = None):
             JOIN students s ON e.student_id = s.student_id
             JOIN users u ON s.user_id = u.user_id
             JOIN courses c ON e.course_id = c.course_id
+            {where_clause}
             ORDER BY c.course_code, g.final_score DESC
         """
-        rows = fetch_all(sql)
+        rows = fetch_all(sql, tuple(params)) if params else fetch_all(sql)
         headers = ['Grade ID', 'Roll No', 'Student Name', 'Course Code', 'Course Title', 'Final Score', 'Letter Grade', 'Status', 'Published Date']
 
     elif report_id == 'OR-05':
         # Course Module & Lesson Completion Progress
-        sql = """
+        where_clause = ""
+        params = []
+        if teacher_id is not None:
+            where_clause = "WHERE EXISTS (SELECT 1 FROM course_instructors ci WHERE ci.course_id = c.course_id AND ci.teacher_id = %s)"
+            params.append(teacher_id)
+        sql = f"""
             SELECT comp.enrollment_id, s.roll_no, u.full_name as student_name, c.course_code,
                    comp.completion_status, comp.completed_at
             FROM completions comp
@@ -204,9 +234,10 @@ def execute_report(report_id: str, filters: dict = None):
             JOIN students s ON e.student_id = s.student_id
             JOIN users u ON s.user_id = u.user_id
             JOIN courses c ON e.course_id = c.course_id
+            {where_clause}
             ORDER BY c.course_code, s.roll_no
         """
-        rows = fetch_all(sql)
+        rows = fetch_all(sql, tuple(params)) if params else fetch_all(sql)
         headers = ['Enrollment ID', 'Roll No', 'Student Name', 'Course Code', 'Status', 'Completed Date']
 
     elif report_id == 'MR-01':
@@ -295,7 +326,12 @@ def execute_report(report_id: str, filters: dict = None):
 
     elif report_id == 'ER-01':
         # Critical Low Attendance Exception (< 75%)
-        sql = """
+        extra_filter = ""
+        params = []
+        if teacher_id is not None:
+            extra_filter = "AND EXISTS (SELECT 1 FROM course_instructors ci WHERE ci.course_id = c.course_id AND ci.teacher_id = %s)"
+            params.append(teacher_id)
+        sql = f"""
             SELECT s.roll_no, u.full_name, u.email, c.course_code, co.section_name,
                    e.total_attendance_pct,
                    'DEBARMENT RISK: Attendance below statutory 75%% threshold' as exception_cause
@@ -305,14 +341,20 @@ def execute_report(report_id: str, filters: dict = None):
             JOIN course_offerings co ON e.offering_id = co.offering_id
             JOIN courses c ON co.course_id = c.course_id
             WHERE e.status = 'ACTIVE' AND e.total_attendance_pct < 75.00
+            {extra_filter}
             ORDER BY e.total_attendance_pct ASC
         """
-        rows = fetch_all(sql)
+        rows = fetch_all(sql, tuple(params)) if params else fetch_all(sql)
         headers = ['Roll No', 'Student Name', 'Email', 'Course Code', 'Section', 'Attendance %', 'Exception Detail']
 
     elif report_id == 'ER-02':
         # Academic Workflow Exceptions (Ungraded Submissions or Zero Attendance Sessions)
-        sql = """
+        extra_filter = ""
+        params = []
+        if teacher_id is not None:
+            extra_filter = "AND EXISTS (SELECT 1 FROM course_instructors ci WHERE ci.course_id = c.course_id AND ci.teacher_id = %s)"
+            params.append(teacher_id)
+        sql = f"""
             SELECT sub.submission_id, a.title as item_name, c.course_code, s.roll_no,
                    sub.submitted_at, sub.status as current_state,
                    'UNGRADED: Assignment awaiting instructor grading' as exception_type
@@ -323,8 +365,9 @@ def execute_report(report_id: str, filters: dict = None):
             JOIN enrollments e ON sub.enrollment_id = e.enrollment_id
             JOIN students s ON e.student_id = s.student_id
             WHERE sub.status IN ('SUBMITTED', 'RESUBMITTED')
+            {extra_filter}
         """
-        rows = fetch_all(sql)
+        rows = fetch_all(sql, tuple(params)) if params else fetch_all(sql)
         headers = ['Submission ID', 'Assignment Item', 'Course Code', 'Roll No', 'Submitted At', 'Current State', 'Exception Type']
 
     elif report_id == 'AR-01':

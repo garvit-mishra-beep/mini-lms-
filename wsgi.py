@@ -17,6 +17,7 @@ class ProductionConfig(Config):
     DEBUG = False
     TESTING = False
     ENV = 'production'
+    DEMO_MODE = False
 
 app = create_app(ProductionConfig)
 application = app  # WSGI standard alias

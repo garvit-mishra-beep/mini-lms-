@@ -1,15 +1,27 @@
 """Analytics routes providing live chart data directly from SQL aggregations."""
 import json
 from datetime import datetime
-from flask import Blueprint, render_template, jsonify, Response, redirect, url_for, flash, request
-from flask_login import login_required
+from flask import Blueprint, render_template, jsonify, Response, redirect, url_for, flash, request, abort
+from flask_login import login_required, current_user
+from app.auth.decorators import role_required, coordinator_required
 from app.db import fetch_all, scalar
 from app.services import reporting_service
 
 analytics_bp = Blueprint('analytics', __name__)
 
+# Least-privilege report access mapping by report ID prefix / ID
+def _is_role_authorized_for_report(role: str, report_id: str) -> bool:
+    if report_id == 'AR-01':
+        return role == 'ADMIN'
+    if report_id.startswith(('MR-', 'TR-')):
+        return role in ('ADMIN', 'COORDINATOR')
+    if report_id.startswith(('OR-', 'ER-')):
+        return role in ('ADMIN', 'COORDINATOR', 'TEACHER')
+    return False
+
 @analytics_bp.route('/')
 @login_required
+@role_required('ADMIN', 'COORDINATOR', 'TEACHER')
 def index():
     # 1. Enrollments by course (from v_course_enrollments)
     course_enrollments = fetch_all("""
@@ -87,16 +99,36 @@ def index():
 
 @analytics_bp.route('/reports')
 @login_required
+@role_required('ADMIN', 'COORDINATOR', 'TEACHER')
 def reports_catalog():
-    """Browse catalog of all 16 institutional reports."""
-    catalog = reporting_service.get_report_catalog()
-    return render_template('analytics/reports_index.html', active='reports', catalog=catalog)
+    """Browse catalog of institutional reports filtered by user role."""
+    full_catalog = reporting_service.get_report_catalog()
+    role = getattr(current_user, 'role', '')
+    filtered_catalog = {
+        rid: meta for rid, meta in full_catalog.items()
+        if _is_role_authorized_for_report(role, rid)
+    }
+    return render_template('analytics/reports_index.html', active='reports', catalog=filtered_catalog)
+
+def _build_report_filters():
+    """Derive server-side object-level scope filters from the authenticated user."""
+    role = getattr(current_user, 'role', '')
+    if role == 'TEACHER':
+        tid = scalar("SELECT teacher_id FROM teachers WHERE user_id = %s", (current_user.id,))
+        return {'teacher_id': tid if tid is not None else -1}
+    return None
 
 @analytics_bp.route('/report/<report_id>')
 @login_required
+@role_required('ADMIN', 'COORDINATOR', 'TEACHER')
 def view_report(report_id):
-    """View executed institutional report in tabular format."""
-    report_data = reporting_service.execute_report(report_id)
+    """View executed institutional report in tabular format with strict RBAC."""
+    catalog = reporting_service.get_report_catalog()
+    if report_id not in catalog:
+        abort(404)
+    if not _is_role_authorized_for_report(getattr(current_user, 'role', ''), report_id):
+        abort(403)
+    report_data = reporting_service.execute_report(report_id, filters=_build_report_filters())
     if not report_data['headers']:
         flash(f"Report {report_id} not found or has no columns.", "warning")
         return redirect(url_for('analytics.reports_catalog'))
@@ -104,9 +136,15 @@ def view_report(report_id):
 
 @analytics_bp.route('/report/<report_id>/export')
 @login_required
+@role_required('ADMIN', 'COORDINATOR', 'TEACHER')
 def export_report(report_id):
-    """Export report as RFC 4180 CSV document."""
-    csv_content = reporting_service.generate_report_csv(report_id)
+    """Export report as RFC 4180 CSV document with identical RBAC enforcement."""
+    catalog = reporting_service.get_report_catalog()
+    if report_id not in catalog:
+        abort(404)
+    if not _is_role_authorized_for_report(getattr(current_user, 'role', ''), report_id):
+        abort(403)
+    csv_content = reporting_service.generate_report_csv(report_id, filters=_build_report_filters())
     filename = f"MiniLMS_{report_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
     return Response(
         csv_content,
@@ -116,6 +154,7 @@ def export_report(report_id):
 
 @analytics_bp.route('/executive')
 @login_required
+@coordinator_required
 def executive_dashboard():
     """Master Executive Leadership Dashboard with multi-dimensional Chart.js visualizations."""
     dept_stats = fetch_all("SELECT * FROM v_department_performance")
