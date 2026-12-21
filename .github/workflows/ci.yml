@@ -34,8 +34,11 @@ jobs:
       TEST_DB_NAME: minilms_test_db
       DB_ADMIN_USER: root
       DB_ADMIN_PASSWORD: ci_root_test_password
-      DB_USER: root
-      DB_PASSWORD: ci_root_test_password
+      DB_USER: minilms_app
+      DB_PASSWORD: ci_app_test_password
+      DB_APP_PASSWORD: ci_app_test_password
+      DB_REPORTER_PASSWORD: ci_reporter_test_password
+      DB_AUDIT_PASSWORD: ci_audit_test_password
       FLASK_ENV: development
       FLASK_SECRET_KEY: ci-only-ephemeral-secret-key-not-for-production
       DEMO_MODE: "false"
@@ -64,6 +67,16 @@ jobs:
         run: |
           mysql -h 127.0.0.1 -u root -pci_root_test_password minilms_db < database/schema/schema.sql
           python scripts/run_migrations.py || true
+
+      - name: Provision least-privilege database role
+        run: |
+          mysql -h 127.0.0.1 -u root -pci_root_test_password minilms_db < database/security/roles.sql
+          mysql -h 127.0.0.1 -u root -pci_root_test_password -e "
+            CREATE USER IF NOT EXISTS 'minilms_app'@'%' IDENTIFIED BY 'ci_app_test_password';
+            GRANT 'app_runtime_role' TO 'minilms_app'@'%';
+            SET DEFAULT ROLE 'app_runtime_role' TO 'minilms_app'@'%';
+            FLUSH PRIVILEGES;
+          "
 
       - name: Run automated test suite
         run: |
